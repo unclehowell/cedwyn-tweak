@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="2.0.0">
-<title>Tweak · webapp dashboard · Cedwyn Estate</title>
+<meta name="app-version" content="2.1.0">
+<title>Tweak</title>
 <meta name="description" content="Dashboard for all 71 Cedwyn webapps: logged changes by day, week and month, most and least tweaked, with each webapp's changelog.">
 <link rel="canonical" href="https://bucklerfamily.estate/tweak/">
 <link rel="alternate" type="text/plain" href="/tweak/llms.txt" title="For agents">
@@ -13,7 +13,12 @@
 :root{color-scheme:light dark;--bg:#f6f4ef;--panel:#fff;--ink:#1d2329;--body:#38424b;--muted:#6b7680;--line:#d9d4ca;--acc:#245b8f;--hot:#b3541e;--cold:#5b7a99}
 html[data-ghf-mode=night]{--bg:#11161c;--panel:#18202a;--ink:#f1f3f5;--body:#c9d1d8;--muted:#93a0ab;--line:#2f3b47;--acc:#8cc4ff;--hot:#f0a35e;--cold:#7fa8c9}
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--body);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 72px}
+.wrap{max-width:1100px;margin:0 auto;padding:56px 16px 24px}
+#gear{position:fixed;top:10px;right:10px;z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+#settings{width:min(94vw,420px)}
+#settings .modal-body{display:flex;flex-direction:column;gap:14px}
+#settings label{font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#apply{min-height:46px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:700 15px system-ui;cursor:pointer}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 h1{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;margin:6px 0 8px;color:var(--ink)}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
@@ -56,28 +61,30 @@ a{color:var(--acc)}
 </head>
 <body>
 <script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.30" defer></script>
+<button id="gear" aria-label="Settings" aria-haspopup="dialog">⚙</button>
 <main class="wrap">
-<div class="eyebrow">Cedwyn Estate · Tweak · webapp 70 of 71</div>
-<h1>Webapp dashboard</h1>
-<p>All <b>71 webapps</b> by number and name. Pick a period to see how many changes were logged for each — most tweaked first, least last. Select any webapp for its full changelog.</p>
-<div class="controls">
-  <div class="group" id="period" role="group" aria-label="Period">
-    <button data-days="1" aria-pressed="false">Day</button>
-    <button data-days="7" aria-pressed="false">Week</button>
-    <button data-days="30" aria-pressed="true">Month</button>
-    <button data-days="0" aria-pressed="false">All</button>
-  </div>
-  <div class="group" id="sort" role="group" aria-label="Sort">
-    <button data-sort="most" aria-pressed="true">Most tweaks</button>
-    <button data-sort="least" aria-pressed="false">Least</button>
-    <button data-sort="slot" aria-pressed="false">Number</button>
-  </div>
-  <input id="search" type="search" placeholder="Filter by number or name…" aria-label="Filter webapps">
-</div>
-<div class="summary" id="summary"><span class="pill">Loading…</span></div>
 <div class="grid" id="grid"></div>
-<p class="meta" id="source"></p>
 </main>
+<dialog id="settings" aria-label="Settings">
+  <div class="modal-body">
+    <label>Period</label>
+    <div class="controls"><div class="group" id="period" role="group" aria-label="Period">
+      <button data-days="1" aria-pressed="false">Day</button>
+      <button data-days="7" aria-pressed="false">Week</button>
+      <button data-days="30" aria-pressed="true">Month</button>
+      <button data-days="0" aria-pressed="false">All</button>
+    </div></div>
+    <label>Sort</label>
+    <div class="controls"><div class="group" id="sort" role="group" aria-label="Sort">
+      <button data-sort="most" aria-pressed="true">Most tweaks</button>
+      <button data-sort="least" aria-pressed="false">Least</button>
+      <button data-sort="slot" aria-pressed="false">Number</button>
+    </div></div>
+    <label for="search">Filter</label>
+    <div class="controls"><input id="search" type="search" placeholder="Filter by number or name…" aria-label="Filter webapps"></div>
+    <button id="apply">Apply</button>
+  </div>
+</dialog>
 <dialog id="modal" aria-labelledby="modal-title">
   <div class="modal-head">
     <button class="close" id="modal-close" aria-label="Close">×</button>
@@ -91,7 +98,8 @@ a{color:var(--acc)}
 (function(){
 "use strict";
 var state={days:30,sort:"most",q:"",apps:[]};
-var grid=document.getElementById("grid"),summary=document.getElementById("summary");
+var draft={days:30,sort:"most",q:""};
+var grid=document.getElementById("grid");
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function cutoff(){if(!state.days)return"";var d=new Date();d.setDate(d.getDate()-(state.days-1));return d.toISOString().slice(0,10)}
 function countIn(app){var c=cutoff();return app.entries.filter(function(e){return !c||e.date>=c}).length}
@@ -99,27 +107,16 @@ function lastDate(app){return app.entries.length?app.entries[app.entries.length-
 function render(){
   var rows=state.apps.map(function(a){return{app:a,n:countIn(a)}});
   var max=Math.max.apply(null,rows.map(function(r){return r.n}).concat([1]));
-  var total=rows.reduce(function(s,r){return s+r.n},0);
-  var active=rows.filter(function(r){return r.n>0}).length;
-  var sorted=rows.slice().sort(function(x,y){return y.n-x.n||x.app.slot-y.app.slot});
-  var label=state.days===1?"today":state.days===7?"last 7 days":state.days===30?"last 30 days":"all time";
-  summary.innerHTML="<span class='pill'><b>"+total+"</b> changes logged · "+label+"</span>"+
-    "<span class='pill'><b>"+active+" of 71</b> webapps touched</span>"+
-    "<span class='pill'>Most: <b>"+esc(sorted[0].app.slot+" "+sorted[0].app.title)+"</b> ("+sorted[0].n+")</span>"+
-    "<span class='pill'>Least: <b>"+esc(sorted[sorted.length-1].app.slot+" "+sorted[sorted.length-1].app.title)+"</b> ("+sorted[sorted.length-1].n+")</span>";
   var view=rows.filter(function(r){return !state.q||(r.app.slot+" "+r.app.title+" "+r.app.id).toLowerCase().indexOf(state.q)>-1});
   if(state.sort==="most")view.sort(function(x,y){return y.n-x.n||x.app.slot-y.app.slot});
   else if(state.sort==="least")view.sort(function(x,y){return x.n-y.n||x.app.slot-y.app.slot});
   else view.sort(function(x,y){return x.app.slot-y.app.slot});
-  var hotCut=sorted[Math.min(9,sorted.length-1)].n;
   grid.innerHTML=view.map(function(r){
-    var a=r.app,cls=r.n>0&&r.n>=hotCut?"hot":(r.n===0?"cold":"");
-    var badge=cls==="hot"?"<span class='badge hot'>most tweaks</span>":(r.n===0?"<span class='badge cold'>no changes</span>":"");
+    var a=r.app,cls=r.n===0?"cold":"";
     return "<button class='card "+cls+"' data-id='"+esc(a.id)+"' aria-haspopup='dialog'>"+
-      "<span class='top'><span class='slot'>#"+a.slot+" of 71</span><span class='count'>"+r.n+" <small>changes</small></span></span>"+
-      "<span class='name'>"+esc(a.title)+"</span> <span class='path'>"+esc(a.path)+"</span>"+
-      "<span class='bar'><i style='width:"+Math.round(100*r.n/max)+"%'></i></span>"+
-      "<span class='meta'>"+a.entries.length+" logged in total · last "+esc(lastDate(a))+"</span> "+badge+"</button>";
+      "<span class='top'><span class='slot'>#"+a.slot+"</span><span class='count'>"+r.n+"</span></span>"+
+      "<span class='name'>"+esc(a.title)+"</span>"+
+      "<span class='bar'><i style='width:"+Math.round(100*r.n/max)+"%'></i></span></button>";
   }).join("")||"<p>No webapp matches.</p>";
   Array.prototype.forEach.call(grid.querySelectorAll(".card"),function(card){
     card.addEventListener("click",function(){openModal(card.getAttribute("data-id"))});
@@ -147,17 +144,28 @@ function wire(id,key,parse){
   box.addEventListener("click",function(ev){
     var btn=ev.target.closest("button");if(!btn)return;
     Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")});
-    state[key]=parse(btn);render();
+    draft[key]=parse(btn);
   });
 }
 wire("period","days",function(b){return parseInt(b.getAttribute("data-days"),10)});
 wire("sort","sort",function(b){return b.getAttribute("data-sort")});
-document.getElementById("search").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();render()});
+document.getElementById("search").addEventListener("input",function(){draft.q=this.value.trim().toLowerCase()});
+var settings=document.getElementById("settings");
+document.getElementById("gear").addEventListener("click",function(){
+  draft={days:state.days,sort:state.sort,q:state.q};
+  document.getElementById("search").value=state.q;
+  Array.prototype.forEach.call(document.querySelectorAll("#period button"),function(b){b.setAttribute("aria-pressed",parseInt(b.getAttribute("data-days"),10)===draft.days?"true":"false")});
+  Array.prototype.forEach.call(document.querySelectorAll("#sort button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-sort")===draft.sort?"true":"false")});
+  if(settings.showModal)settings.showModal();else settings.setAttribute("open","");
+});
+document.getElementById("apply").addEventListener("click",function(){
+  state.days=draft.days;state.sort=draft.sort;state.q=draft.q;render();settings.close();
+});
+settings.addEventListener("click",function(ev){if(ev.target===this)this.close()});
 fetch("dashboard.json").then(function(r){return r.json()}).then(function(d){
   state.apps=d.apps;
-  document.getElementById("source").textContent="Data generated "+d.generated_at.slice(0,10)+" · "+d.source+" · v2.0.0";
   render();
-}).catch(function(){summary.innerHTML="<span class='pill'>Dashboard data failed to load.</span>"});
+}).catch(function(){grid.innerHTML="<p>Failed to load.</p>"});
 })();
 </script>
 </body>
