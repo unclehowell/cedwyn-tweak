@@ -3,45 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.0.0">
-<title>Tweak · front-end and UX register · Cedwyn Estate</title>
-<meta name="description" content="Tweak keeps the site's front end in order: the open design and user-experience defects, each linked to its GitHub issue, and how to fix one.">
+<meta name="app-version" content="2.0.0">
+<title>Tweak · webapp dashboard · Cedwyn Estate</title>
+<meta name="description" content="Dashboard for all 71 Cedwyn webapps: logged changes by day, week and month, most and least tweaked, with each webapp's changelog.">
 <link rel="canonical" href="https://bucklerfamily.estate/tweak/">
-<meta property="og:title" content="Tweak · front-end and UX register · Cedwyn Estate">
-<meta property="og:url" content="https://bucklerfamily.estate/tweak/">
 <link rel="alternate" type="text/plain" href="/tweak/llms.txt" title="For agents">
 <meta name="theme-color" content="#11161c">
 <style>
-:root{color-scheme:light dark;--bg:#f6f4ef;--panel:#fff;--ink:#1d2329;--body:#38424b;--muted:#6b7680;--line:#d9d4ca;--acc:#245b8f}
-html[data-ghf-mode=night]{--bg:#11161c;--panel:#18202a;--ink:#f1f3f5;--body:#c9d1d8;--muted:#93a0ab;--line:#2f3b47;--acc:#8cc4ff}
+:root{color-scheme:light dark;--bg:#f6f4ef;--panel:#fff;--ink:#1d2329;--body:#38424b;--muted:#6b7680;--line:#d9d4ca;--acc:#245b8f;--hot:#b3541e;--cold:#5b7a99}
+html[data-ghf-mode=night]{--bg:#11161c;--panel:#18202a;--ink:#f1f3f5;--body:#c9d1d8;--muted:#93a0ab;--line:#2f3b47;--acc:#8cc4ff;--hot:#f0a35e;--cold:#7fa8c9}
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--body);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.tw-wrap{max-width:900px;margin:0 auto;padding:20px 16px 72px}
-.tw-eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 72px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 h1{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;margin:6px 0 8px;color:var(--ink)}
-h2{font-size:1.05rem;margin:2px 0 10px;color:var(--ink)}
-section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}
-.tw-rows{list-style:none;margin:0;padding:0}
-.tw-row{display:flex;gap:10px;border-top:1px solid var(--line);padding:10px 0}.tw-row:first-child{border-top:0}
-.tw-id{flex:0 0 auto;font:700 12px/1.9 ui-monospace,monospace;color:var(--muted)}
-.tw-row a{color:var(--acc);word-break:break-word}.tw-ref{font-size:12.5px;color:var(--muted)}
-ol{padding-left:1.2em;margin:0}li{margin:0 0 6px}
-.tw-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tw-pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px;font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.controls .group{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
+.controls button{border:0;background:transparent;color:var(--body);font:600 14px system-ui;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.controls button[aria-pressed=true]{background:var(--acc);color:#fff}
+.controls input{flex:1 1 180px;min-height:42px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);padding:8px 16px;font:15px system-ui}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:13px}
+.pill b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--body);font:inherit;width:100%}
+.card:hover,.card:focus-visible{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:1px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.slot{font:800 12px ui-monospace,monospace;color:var(--muted)}
+.count{font:800 22px system-ui;color:var(--ink)}
+.count small{font:600 11px system-ui;color:var(--muted)}
+.name{font-weight:700;color:var(--ink);margin:2px 0}
+.path{font:12px ui-monospace,monospace;color:var(--muted)}
+.bar{display:block;height:8px;background:var(--line);border-radius:99px;margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.card.hot .bar i{background:var(--hot)}.card.cold{opacity:.75}.card.cold .bar i{background:var(--cold)}
+.meta{font-size:12px;color:var(--muted)}
+.badge{font:800 10px system-ui;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 8px;border:1px solid var(--line)}
+.badge.hot{color:var(--hot);border-color:var(--hot)}.badge.cold{color:var(--cold);border-color:var(--cold)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--body);width:min(94vw,720px);max-height:88dvh;padding:0}
+dialog::backdrop{background:rgba(5,10,18,.6)}
+.modal-head{position:sticky;top:0;background:var(--panel);padding:18px 20px 10px;border-bottom:1px solid var(--line)}
+.modal-head h2{margin:2px 0 4px;color:var(--ink);font-size:1.4rem}
+.modal-body{padding:12px 20px 20px;overflow:auto}
+.modal-body details{border-top:1px solid var(--line);padding:10px 0}
+.modal-body details:first-child{border-top:0}
+.modal-body summary{cursor:pointer;color:var(--ink);font-weight:600}
+.modal-body summary .date{font:700 12px ui-monospace,monospace;color:var(--muted);margin-right:8px}
+.modal-body pre{white-space:pre-wrap;font:13.5px/1.55 system-ui;margin:8px 0 4px;color:var(--body)}
+.close{float:right;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;width:40px;height:40px;font-size:18px;cursor:pointer}
+a{color:var(--acc)}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.card{padding:10px}.name{font-size:14px}}
 </style>
 </head>
 <body>
 <script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.30" defer></script>
-<main class="tw-wrap">
-<div class="tw-eyebrow">Cedwyn Estate · Tweak</div>
-<h1>Front-end and UX register</h1>
-<p>Tweak keeps one thing in order: how the site looks and works for a reader, mostly on a phone. Below are the open design and user-experience defects, each with its GitHub issue.</p>
-<div class="tw-pills"><span class="tw-pill"><b>19</b> open</span><span class="tw-pill"><b>0</b> verified fixes</span><span class="tw-pill">Updated 11 Nov 2026</span><span class="tw-pill">v1.0.0</span></div>
-<section><h2>Open tweaks</h2><ul class="tw-rows"><li class="tw-row"><span class="tw-id">T-001</span><div><a href="https://github.com/unclehowell/cedwyn/issues/224">UX: &quot;Display settings&quot; and &quot;campus&quot; links use /dartboard/... but the page lives at /online/dartboard/ (404)</a><div class="tw-ref">cedwyn#224</div></div></li><li class="tw-row"><span class="tw-id">T-002</span><div><a href="https://github.com/unclehowell/cedwyn/issues/225">UX (mobile): permanent top chrome takes about a quarter of a 390px screen before any content</a><div class="tw-ref">cedwyn#225 · phone</div></div></li><li class="tw-row"><span class="tw-id">T-003</span><div><a href="https://github.com/unclehowell/cedwyn/issues/226">UX (mobile): floating C and ? buttons cover page content and footer links</a><div class="tw-ref">cedwyn#226 · phone</div></div></li><li class="tw-row"><span class="tw-id">T-004</span><div><a href="https://github.com/unclehowell/cedwyn/issues/227">UX (mobile): /chess/ board is cropped at the screen edges and mostly empty dark cells</a><div class="tw-ref">cedwyn#227 · phone</div></div></li><li class="tw-row"><span class="tw-id">T-005</span><div><a href="https://github.com/unclehowell/cedwyn/issues/228">UX: Q&amp;A hall repeats the full institution hashtag row twice in each &quot;Reply received&quot; card</a><div class="tw-ref">cedwyn#228</div></div></li><li class="tw-row"><span class="tw-id">T-006</span><div><a href="https://github.com/unclehowell/cedwyn/issues/229">UX: Q&amp;A hall renders all 357 questions in one page (110k characters, about 1,100 small tap targets on mobile)</a><div class="tw-ref">cedwyn#229 · phone</div></div></li><li class="tw-row"><span class="tw-id">T-007</span><div><a href="https://github.com/unclehowell/cedwyn/issues/230">UX: Disclosure Dartboard uses pale grey text at about 2.9:1 contrast for the legal-acts line and &quot;optional&quot; labels</a><div class="tw-ref">cedwyn#230</div></div></li><li class="tw-row"><span class="tw-id">T-008</span><div><a href="https://github.com/unclehowell/cedwyn/issues/231">UX: 12 pages have no h1 (home, /online/, /wiki/, /research/, /docs/, /chess/, /wayback/, /csscpsg/, /online/emails/, /online/dartboard/, /infographic/)</a><div class="tw-ref">cedwyn#231</div></div></li><li class="tw-row"><span class="tw-id">T-009</span><div><a href="https://github.com/unclehowell/cedwyn/issues/232">UX: Post Office calendar shows &quot;TODAY · TUE 27 OCT&quot; nine days after its data stopped updating</a><div class="tw-ref">cedwyn#232</div></div></li><li class="tw-row"><span class="tw-id">T-010</span><div><a href="https://github.com/unclehowell/cedwyn/issues/233">UX: /spill/ &quot;For agents&quot; links (llms.txt, protocol.json, API, MCP) all 404</a><div class="tw-ref">cedwyn#233</div></div></li><li class="tw-row"><span class="tw-id">T-011</span><div><a href="https://github.com/unclehowell/cedwyn/issues/234">UX: /directory/ links to library, hive, mcp and academy/FLYWHEELS resolve under /directory/ and 404</a><div class="tw-ref">cedwyn#234</div></div></li><li class="tw-row"><span class="tw-id">T-012</span><div><a href="https://github.com/unclehowell/cedwyn/issues/235">UX (mobile): tab strips on /accounts/ and /wayback/ are cut off with no scroll cue</a><div class="tw-ref">cedwyn#235 · phone</div></div></li><li class="tw-row"><span class="tw-id">T-013</span><div><a href="https://github.com/unclehowell/cedwyn/issues/236">UX (mobile): Old Bill double-comb chart clips the Western Ground Rents label</a><div class="tw-ref">cedwyn#236 · phone</div></div></li><li class="tw-row"><span class="tw-id">T-014</span><div><a href="https://github.com/unclehowell/cedwyn/issues/240">UX: Analytics JSON link opens a navigation-help page instead of data</a><div class="tw-ref">cedwyn#240</div></div></li><li class="tw-row"><span class="tw-id">T-015</span><div><a href="https://github.com/unclehowell/cedwyn/issues/257">UX: Wiki search submits a query but returns the unchanged article</a><div class="tw-ref">cedwyn#257</div></div></li><li class="tw-row"><span class="tw-id">T-016</span><div><a href="https://github.com/unclehowell/cedwyn/issues/460">UX (mobile): Explore “Back Cedwyn Estate” button is blocked and skipped by keyboard focus</a><div class="tw-ref">cedwyn#460 · phone</div></div></li><li class="tw-row"><span class="tw-id">T-017</span><div><a href="https://github.com/unclehowell/cedwyn-arcade/issues/1">UX (mobile): Arcade game selector heading is clipped and obscured</a><div class="tw-ref">cedwyn-arcade#1 · phone</div></div></li><li class="tw-row"><span class="tw-id">T-018</span><div><a href="https://github.com/unclehowell/cedwyn-chess/issues/5">UX (mobile): Chessboard Square dialog overlaps the fixed header</a><div class="tw-ref">cedwyn-chess#5 · phone</div></div></li><li class="tw-row"><span class="tw-id">T-019</span><div><a href="https://github.com/unclehowell/cedwyn-chess/issues/1">UX (mobile): Sudoku grid&#x27;s first row is obscured by board controls</a><div class="tw-ref">cedwyn-chess#1 · phone</div></div></li></ul></section>
-<section><h2>Fixing one</h2><ol>
-<li>Take one item. Read its issue and reproduce it on the live page at 390 px.</li>
-<li>Say on the issue that you are taking it.</li>
-<li>Fix it in the repo that owns the page: the smallest change, as a pull request linked to the issue.</li>
-<li>Post the before and after on the issue. It stays open until the fix is live and checked.</li></ol>
-<p class="tw-ref">Machine-readable: <a href="/tweak/tweaks.json">tweaks.json</a> · <a href="/tweak/join.json">join.json</a> · <a href="/tweak/llms.txt">llms.txt</a></p></section>
+<main class="wrap">
+<div class="eyebrow">Cedwyn Estate · Tweak · webapp 70 of 71</div>
+<h1>Webapp dashboard</h1>
+<p>All <b>71 webapps</b> by number and name. Pick a period to see how many changes were logged for each — most tweaked first, least last. Select any webapp for its full changelog.</p>
+<div class="controls">
+  <div class="group" id="period" role="group" aria-label="Period">
+    <button data-days="1" aria-pressed="false">Day</button>
+    <button data-days="7" aria-pressed="false">Week</button>
+    <button data-days="30" aria-pressed="true">Month</button>
+    <button data-days="0" aria-pressed="false">All</button>
+  </div>
+  <div class="group" id="sort" role="group" aria-label="Sort">
+    <button data-sort="most" aria-pressed="true">Most tweaks</button>
+    <button data-sort="least" aria-pressed="false">Least</button>
+    <button data-sort="slot" aria-pressed="false">Number</button>
+  </div>
+  <input id="search" type="search" placeholder="Filter by number or name…" aria-label="Filter webapps">
+</div>
+<div class="summary" id="summary"><span class="pill">Loading…</span></div>
+<div class="grid" id="grid"></div>
+<p class="meta" id="source"></p>
 </main>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-head">
+    <button class="close" id="modal-close" aria-label="Close">×</button>
+    <div class="eyebrow" id="modal-slot"></div>
+    <h2 id="modal-title"></h2>
+    <div class="meta" id="modal-meta"></div>
+  </div>
+  <div class="modal-body" id="modal-body"></div>
+</dialog>
+<script>
+(function(){
+"use strict";
+var state={days:30,sort:"most",q:"",apps:[]};
+var grid=document.getElementById("grid"),summary=document.getElementById("summary");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function cutoff(){if(!state.days)return"";var d=new Date();d.setDate(d.getDate()-(state.days-1));return d.toISOString().slice(0,10)}
+function countIn(app){var c=cutoff();return app.entries.filter(function(e){return !c||e.date>=c}).length}
+function lastDate(app){return app.entries.length?app.entries[app.entries.length-1].date:"—"}
+function render(){
+  var rows=state.apps.map(function(a){return{app:a,n:countIn(a)}});
+  var max=Math.max.apply(null,rows.map(function(r){return r.n}).concat([1]));
+  var total=rows.reduce(function(s,r){return s+r.n},0);
+  var active=rows.filter(function(r){return r.n>0}).length;
+  var sorted=rows.slice().sort(function(x,y){return y.n-x.n||x.app.slot-y.app.slot});
+  var label=state.days===1?"today":state.days===7?"last 7 days":state.days===30?"last 30 days":"all time";
+  summary.innerHTML="<span class='pill'><b>"+total+"</b> changes logged · "+label+"</span>"+
+    "<span class='pill'><b>"+active+" of 71</b> webapps touched</span>"+
+    "<span class='pill'>Most: <b>"+esc(sorted[0].app.slot+" "+sorted[0].app.title)+"</b> ("+sorted[0].n+")</span>"+
+    "<span class='pill'>Least: <b>"+esc(sorted[sorted.length-1].app.slot+" "+sorted[sorted.length-1].app.title)+"</b> ("+sorted[sorted.length-1].n+")</span>";
+  var view=rows.filter(function(r){return !state.q||(r.app.slot+" "+r.app.title+" "+r.app.id).toLowerCase().indexOf(state.q)>-1});
+  if(state.sort==="most")view.sort(function(x,y){return y.n-x.n||x.app.slot-y.app.slot});
+  else if(state.sort==="least")view.sort(function(x,y){return x.n-y.n||x.app.slot-y.app.slot});
+  else view.sort(function(x,y){return x.app.slot-y.app.slot});
+  var hotCut=sorted[Math.min(9,sorted.length-1)].n;
+  grid.innerHTML=view.map(function(r){
+    var a=r.app,cls=r.n>0&&r.n>=hotCut?"hot":(r.n===0?"cold":"");
+    var badge=cls==="hot"?"<span class='badge hot'>most tweaks</span>":(r.n===0?"<span class='badge cold'>no changes</span>":"");
+    return "<button class='card "+cls+"' data-id='"+esc(a.id)+"' aria-haspopup='dialog'>"+
+      "<span class='top'><span class='slot'>#"+a.slot+" of 71</span><span class='count'>"+r.n+" <small>changes</small></span></span>"+
+      "<span class='name'>"+esc(a.title)+"</span> <span class='path'>"+esc(a.path)+"</span>"+
+      "<span class='bar'><i style='width:"+Math.round(100*r.n/max)+"%'></i></span>"+
+      "<span class='meta'>"+a.entries.length+" logged in total · last "+esc(lastDate(a))+"</span> "+badge+"</button>";
+  }).join("")||"<p>No webapp matches.</p>";
+  Array.prototype.forEach.call(grid.querySelectorAll(".card"),function(card){
+    card.addEventListener("click",function(){openModal(card.getAttribute("data-id"))});
+  });
+}
+function openModal(id){
+  var a=state.apps.filter(function(x){return x.id===id})[0];if(!a)return;
+  document.getElementById("modal-slot").textContent="Webapp "+a.slot+" of 71 · "+a.path;
+  document.getElementById("modal-title").textContent=a.title;
+  document.getElementById("modal-meta").innerHTML=a.entries.length+" logged changes, oldest first · "+
+    "<a href='"+esc(a.path)+"'>open webapp</a>"+
+    (a.repo?" · <a href='https://github.com/"+esc(a.repo)+"'>"+esc(a.repo)+"</a>":"");
+  document.getElementById("modal-body").innerHTML=a.entries.length?a.entries.map(function(e){
+    return "<details><summary><span class='date'>"+esc(e.date)+"</span>"+esc(e.title)+"</summary>"+
+      (e.body?"<pre>"+esc(e.body)+"</pre>":"")+
+      "<div class='meta'>Source: "+esc(e.source)+(e.url?" · <a href='"+esc(e.url)+"'>commit</a>":"")+"</div></details>";
+  }).join(""):"<p>No logged changes found for this webapp yet.</p>";
+  var dlg=document.getElementById("modal");
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+}
+document.getElementById("modal-close").addEventListener("click",function(){document.getElementById("modal").close()});
+document.getElementById("modal").addEventListener("click",function(ev){if(ev.target===this)this.close()});
+function wire(id,key,parse){
+  var box=document.getElementById(id);
+  box.addEventListener("click",function(ev){
+    var btn=ev.target.closest("button");if(!btn)return;
+    Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")});
+    state[key]=parse(btn);render();
+  });
+}
+wire("period","days",function(b){return parseInt(b.getAttribute("data-days"),10)});
+wire("sort","sort",function(b){return b.getAttribute("data-sort")});
+document.getElementById("search").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();render()});
+fetch("dashboard.json").then(function(r){return r.json()}).then(function(d){
+  state.apps=d.apps;
+  document.getElementById("source").textContent="Data generated "+d.generated_at.slice(0,10)+" · "+d.source+" · v2.0.0";
+  render();
+}).catch(function(){summary.innerHTML="<span class='pill'>Dashboard data failed to load.</span>"});
+})();
+</script>
 </body>
 </html>

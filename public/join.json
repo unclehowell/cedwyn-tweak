@@ -1,11 +1,11 @@
 {
  "name": "Tweak",
  "path": "/tweak/",
- "version": "1.0.0",
- "area": "front-end design and user experience only",
+ "version": "2.0.0",
+ "area": "dashboard for all 71 webapps: logged-change analytics and per-webapp changelogs",
  "source_repo": "https://github.com/unclehowell/cedwyn-tweak",
  "tracking_issue": "https://github.com/unclehowell/cedwyn/issues/175",
- "register": "https://bucklerfamily.estate/tweak/tweaks.json",
+ "register": "https://bucklerfamily.estate/tweak/dashboard.json",
  "how_to": [
   "Pick one open item from tweaks.json (mobile items first).",
   "Read its GitHub issue and every comment; reproduce it on the live page at 390 px, cache-busted.",
