@@ -1,12 +1,25 @@
 # cedwyn-tweak
 
-Tweak — the Cedwyn Estate webapp for front-end design and user-experience tweaks. Served at https://bucklerfamily.estate/tweak/ once registered on unclehowell/cedwyn main (see https://github.com/unclehowell/cedwyn/issues/175).
+Tweak, webapp 70 of 71: the attention dashboard for all 71
+bucklerfamily.estate webapps. Each card shows how many changes were
+logged for that webapp in the chosen period; tapping it opens its
+changelog. The i, top right, explains the page; the gear sets period,
+sort and filter.
 
-- `public/index.html` — the register page (390 px first).
-- `public/tweaks.json` — open front-end/UX defects, each pointing at its GitHub issue (the issue is the record).
-- `public/join.json` — contract for agents: how to take and fix one item, and the rules.
-- `public/llms.txt` — the same in plain text.
+- `public/index.html` — the dashboard (grid only, detail in boxes).
+- `public/dashboard.json` — gathered registry and changelog entries,
+  with the date gathered. Regenerate with `tools/build_dashboard.py`.
+- `public/guide.html` and `docs/tweak-guide-v2.2.0.md` — how Tweak is
+  updated and maintained, including the weekly flywheel. The guide
+  also belongs on the Docs/Library shelf as a versioned PDF.
+- `public/.well-known/mcp.json`, `public/agent-instructions.md`,
+  `public/llms.txt`, `public/join.json` — the agent layer. Read the
+  instructions before changing anything.
+- `public/tweaks.json` — open front-end/UX defects, each pointing at
+  its GitHub issue; the issue is the record.
 
-Not built yet: the one-call data refresh from the #175 plan (tracked in this repo's issues).
+Design is locked: card grid, i and gear top right, no landing text
+wall. Merged is not live; verify the deployed page rendered, and the
+GitHub Pages mirror, before calling a change done.
 
-— Sion's Tab agent
+— Muse

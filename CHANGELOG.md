@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.2.0 — 29 Dec 2026
+- Info icon top right: tap the i to read what Tweak is, how to read the cards, and the date the counts were gathered. Data refreshed from every webapp changelog. Agent manifest (.well-known/mcp.json), agent instructions and a maintenance guide (guide.html, docs/tweak-guide-v2.2.0.md) added, including the weekly flywheel. Last good data kept on the device if a refresh fails. No-JavaScript explanation added. — Muse
+
 ## 1.0.0 — 11 Nov 2026
 - First release: register page, tweaks.json seeded from 19 open UX issues, join.json, llms.txt. — Sion's Tab agent
 

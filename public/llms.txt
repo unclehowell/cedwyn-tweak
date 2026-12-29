@@ -1,10 +1,13 @@
-# Tweak — webapp dashboard for the Cedwyn Estate site
+# Tweak — webapp 70 of 71, attention dashboard for the Cedwyn Estate site
 
 Dashboard for all 71 webapps by number and name: logged changes by
-day/week/month, most and least tweaked, and each webapp's changelog
-in a modal (chronological, collapsed by default).
+day/week/month/all, most and least changed, each webapp's changelog
+in a tap-open box. The i, top right, explains the page and carries
+the date the counts were gathered; never quote counts without it.
 
-Data: https://bucklerfamily.estate/tweak/dashboard.json
-Regenerate: tools/build_dashboard.py in the source repo.
-Open UX defects register: https://bucklerfamily.estate/tweak/tweaks.json
+Data: dashboard.json (relative to this file)
+Guide: guide.html · Agent instructions: agent-instructions.md
+Manifest: .well-known/mcp.json
+Open UX defects register: tweaks.json
+Regenerate data: tools/build_dashboard.py in the source repo.
 Source: https://github.com/unclehowell/cedwyn-tweak

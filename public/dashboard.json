@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T01:30:00Z",
+ "generated_at": "2026-12-29T02:41:45Z",
  "total": 71,
  "source": "Live /webapps/index.json registry (71 slots); per-repo CHANGELOG.md, commits where no changelog",
  "apps": [
@@ -98,6 +98,12 @@
      "title": "[0.14.0] - 2026-11-07",
      "body": "### Added\n- South Wales Police SAR 1293/26 disclosure (4 November 2026): Art 15(4) UK GDPR refusal of FOI handling records (FOI 719/26 + IR 1188/26, 1040/26, 1189/26, 1264/26, 28 Sep 2026 email, internal notes 1 Jun 2026\u2013search). Text extract at `pdf/foi/2026-11-04_south-wales-police_sar-1293-26_disclosure.txt`. Full unlocked PDF held locally pending binary release workflow. Tags: foi, bpvsbuckler, sar, gdpr.",
      "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "[0.15.0] - 2026-12-28",
+     "body": "### Changed\n- Dashboard replaces Coming soon placeholder at wayback/index.html; counts as at 27 Dec 2026 (207 copies, 56 websites, 402 versions, 21 never captured, 13 capture failed); vault-summary.json, slice-manifest.json and snapshots.json published; re-capture sweep still owed (see #16).\n### Added\n- South Wales Police SAR 1293/26 disclosure (4 November 2026): Art 15(4) UK GDPR refusal of FOI handling records (FOI 719/26 + IR 1188/26, 1040/26, 1189/26, 1264/26, 28 Sep 2026 email, internal notes 1 Jun 2026\u2013search). Text extract at `pdf/foi/2026-11-04_south-wales-police_sar-1293-26_disclosure.txt`. Full unlocked PDF held locally pending binary release workflow. Tags: foi, bpvsbuckler, sar, gdpr.",
+     "source": "changelog"
     }
    ]
   },
@@ -113,6 +119,24 @@
      "date": "2026-10-24",
      "title": "[1.7.1] - 2026-10-24",
      "body": "### Fixed\n- Correct the page metadata from 50 to 60 steps, matching `story.json`.\n- Refresh the stylesheet cache key and align visible data/source version markers.\n### Validated\n- Parsed all 60 steps: 211 source references resolve against the 93-entry source catalogue; no missing source IDs were found.\n- All four parcel GeoJSON features include a confidence property. Geometry and ownership interpretations were not independently re-surveyed in this release.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "[1.9.0] - 2026-12-27",
+     "body": "### Changed\n- Owner, 27 Dec 2026 (cedwyn-maps#23): the story is now the Wales 3D tour webapp. The existing maps story is archived to `archive/` (outside the served `public/` path, preserved not deleted) and no longer appears in the served app: no \"Map story\" button, no story player, film links or story-steps tile; `public/app.js` and `public/data/story.json` are archived stubs, `public/video/` redirects to https://bucklerfamily.estate/wales-3d/ .\n- No rotate-your-phone prompt anywhere in the maps app, portrait or landscape.\n- Banner ad at the very top promoting the Wales 3D tour, full width and 68px high like the Garden City flower banner, whole banner clickable to https://bucklerfamily.estate/wales-3d/ , over the held 1947 OS sheet image with a dark overlay.\n- Modern gauges: gradient arc gauges with end dot, pill gradient bars with sheen, glass tiles with depth and lift; label + number only on the surface, modal detail unchanged. 11 tiles (story-steps and catalogue tiles removed with the story; remaining numbers/definitions unchanged: 59 identified, 44/59 placed, 0/59 complete + four chain bars, layers 5, tithe 36/~119 ac, Parcel A/B, 2/4 traced).",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "[1.8.0] - 2026-12-27",
+     "body": "### Added\n- Map-data dashboard as the Map Room landing (owner request 27 Dec 2026, cedwyn-maps#23): label + gauge/bar + number only on the surface, detail in a modal per tile. Gauges: parcel references identified 59, outlines placed 44/59, complete records all four chains 0/59, four chain bars (occupancy, lordship, freeholder/owner, virtual freeholder/renter, track-coloured, faint segment = partial 1841 snapshot where held), map layers held 5, 1841 tithe plots John Williams 36 (~119 ac), Parcel A ~7.2-7.3 ac / Parcel B 5.30 ac bars (overlap never additive), Map Room outlines traced 2/4, story steps by base map (60), catalogue records cited 44. Deep link #dashboard; gauge button reopens it; \"Map story\" entry keeps the existing map browsing reachable and unchanged.\n- Every number derived from held data (public/data/* here; cedwyn-wales-3d parcels59/tracks cross-referenced and named in modals; EV-0215). Per-parcel chain completeness is not recorded in held data, so complete-chain counts publish as 0/59 with the gaps named in the modals.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "[1.10.0] - 2026-12-28",
+     "body": "### Added\n- Federated catalogue slice (public/data/catalogue-slice.json): the 44\n  central-catalogue records pertaining to maps/parcels, reference +\n  cached copy, centre wins, hash-checked by tools/sync_slice.py.\n- Client-side cache (public/sw.js): dashboard shell + slice cache-first,\n  so the dashboard opens when bucklerfamily.estate is down; modal as-of\n  line shows slice sync date and labels stale data plainly.\nCounts and surface unchanged (59, 44/59, 0/59 + four chains, layers 5,\ntithe 36/~119 ac, A ~7.2-7.3/B 5.30, 2/4).",
      "source": "changelog"
     }
    ]
@@ -211,6 +235,36 @@
      "date": "2026-11-19",
      "title": "[0.1.1] - 2026-11-19",
      "body": "### Fixed\n- Accept both bare book IDs (for example, `cedwyn`) and edition-qualified IDs (for example, `cedwyn@1.0.0`) in the PDF modal and standalone reader.\n- Apply the same book-key validation to the shelf, all individual book pages and the standalone reader.\n### Follow-up\n- The bare-ID acceptance fix did not by itself avoid the apex-to-`ebooks.bucklerfamily.estate` redirect when PDF.js fetched `/ebooks/api/free`. Version 0.1.2 corrects that routing order by using the dedicated reader origin for book-keyed modal previews.\n### Validated\n- Added the initial Node.js regression test and automated SemVer release workflow.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.1.3 \u2014 2026-12-26",
+     "body": "- Add grievances-2025-26 v0.1.0 free online-text ebook: The Good, the Bad and the Ugly: Researching Great House Farm 2025/26.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "[0.1.6] - 2026-12-27",
+     "body": "### Changed\n- Version labelling standardised on the shelf and across book pages: the latest released edition is v0.0.1; earlier editions are free and take negative labels in release order (-v0.0.1, -v0.0.2, \u2026); the next edition is shown as v0.0.2 \u2014 coming soon. Version pickers open on \u201cSelect a version\u201d and never preselect a version.\n- Bundle offers and links removed (all four books \u00a319.96); /all-four/ now redirects to the shelf.\n- The 2025/26 grievances book cover on the shelf now uses its own cover (covers/grievances-2025-26-0.2.0.svg) instead of the shared poster; all twelve shelf covers checked present.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "0.1.5 \u2014 2026-12-27",
+     "body": "- Grievances 2025/26 re-released v0.2.0 in Senedd public enquiry report schema (mock/preliminary, last 18 months), version dropdown v0.2.0/v0.1.0, v0.1.0 preserved at /grievances-2025-26/v0.1.0/, cover v0.2.0.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "0.1.4 \u2014 2026-12-27",
+     "body": "- Remove Latest Working Theory from the ebooks shelf, books.json, publications.json and sitemap (working theories belong in /theories/, not ebooks).\n- Grievances 2025/26 book page now matches the other book pages theme (sl-home eb-shop, theme.css/ebooks.css), with cover and semantic-version dropdown (v0.1.0 free).",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "[0.1.7] - 2026-12-28",
+     "body": "- Grievances 2025/26 shelf card: v0.2.0 description and own cover, v0.2.0 latest selected with v0.1.0 retained; dashboard v0.1 published at /theories/grievances-2025-26/.\n- Removed stale Buy-all-four offer and every WordPress link (Docs library instead); books.json aligned to the 19 Dec heritage editions and grievances v0.2.0.",
      "source": "changelog"
     }
    ]
@@ -455,6 +509,12 @@
      "title": "[2.1.0] - 2026-10-26",
      "body": "### Added\n- `public/register/` \u2014 **The master register**, labelled \u201cThe family\u2019s register \u2014 the family\u2019s view\u201d (cy/es). Every square is one catalogued record (EV ID, date, one line, link to its Cedwyn research page): 29 white (the family\u2019s honour, standing, court role, injustice suffered), 42 black (acts of public bodies, companies, courts and the press questioned or criticised on the record). Scoreboard with a who\u2019s-ahead bar; a \u201cto be sourced\u201d panel (8 points) kept off the board until a record is found.\n- `public/layer.json` \u2014 the register as a catalogue layer (`chess-register`): build_db stores it in the `layers` table; the page reads it from the database first, then this file, then its own inline copy.\n- \u201cRegister\u201d button on the board header; dictionary strings for it (cy/es).\n### Wording\n- Bute = lord of the manor; BP = registered proprietor (first registration 1982/83); the 1938 deed is shown as known only from recitals; where a court treated BP as owner it is shown as the court\u2019s view. No private individual is accused. \u2014 Sion\u2019s Tab agent",
      "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "[2.2.0] - 2026-12-27",
+     "body": "### Added\n- Holding to Personal Account public shell for vacant webapp slot 10 of 71: empty gauge/bar dashboard, neutral record buttons, modal, local JSON import/export/clear. No private register in repo; browser-local only. Chessboard/Sudoku source preserved for Arcade.",
+     "source": "changelog"
     }
    ]
   },
@@ -542,6 +602,34 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-csscpsg/commit/e923912cfbeab727527c42bf6da7e325d56d91d0"
+    },
+    {
+     "date": "2026-12-19",
+     "title": "Fix src leak, add CSSCPSG error dashboard gauges",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-csscpsg/commit/1ae890fa77958a259cf4463adccc29a92e804393"
+    },
+    {
+     "date": "2026-12-19",
+     "title": "Chronology header: 188 items, 1824 to 18 Dec 2026 - Muse",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-csscpsg/commit/4593e351bd1dab52281c975cbdd4809a791a587f"
+    },
+    {
+     "date": "2026-12-19",
+     "title": "Chronology extension 21 Oct-18 Dec 2026: C0149-C0188 dated/sourced, GAP 4-11 Dec - Muse",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-csscpsg/commit/2d2e3ccd62b7b141f3a6f7f8c2211d3ed411e477"
+    },
+    {
+     "date": "2026-12-20",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-csscpsg/commit/0f6dd079d00eae5f8b0f339eba9fd790f3c54190"
     }
    ]
   },
@@ -622,6 +710,13 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-courtdrills/commit/f71a713791bd2dd239f20376afac8ec68307fb1c"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Court Drills v1.1.0 + federated slice/mirror \u2014 Muse",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-courtdrills/commit/bf0e5395a31759a119567780f0309160162f90f9"
     }
    ]
   },
@@ -814,6 +909,13 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-fcg/commit/72053806d907ae9709f5397dfa55cdab3a469afe"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-fcg/commit/08756a20c4ff7ec1540a83073c1aa32d7cf48931"
     }
    ]
   },
@@ -1138,6 +1240,34 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-research/commit/39c56e39c04f370caf7b501c63c3241760834fb0"
+    },
+    {
+     "date": "2026-12-19",
+     "title": "data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-research/commit/fd87c1e84fa7e7b28592afd5a36ec02e3fd71633"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-research/commit/3f8a4f03b5a95e43d49076ef92d315751119f225"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Add 1877 agreement arithmetic reconstruction page (three dates, two sums, Mary's \u00a34) \u2014 signed Pally (AI assistant), 27 Dec 2026",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-research/commit/6569ddb1ed84bc3fa09fe4273a502478d66629cf"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-research/commit/76f3682e55dc6cd19ca7dbefd447e4acfc6f34b5"
     }
    ]
   },
@@ -1576,6 +1706,12 @@
      "title": "[3.4.2] - 2026-11-19",
      "body": "### Added\n- Glamorgan Archives Canfod catalogue record DB/E/1-8/1-2: David Stewart\u2019s 1824 estate survey, Plan 19, Llandough. Added the exact current Canfod URL to the Watchtower target feed and the Glamorgan Archives coverage record. The older Epexio URL remains a separate historical/alternate entry.\n- Linked the local text-preservation copy in the Wayback Websites index and the Internet Archive history URL. The catalogue text extraction says \u201cCedfin alias Ty Mawr farm; in Llandough\u201d. The local copy is explicitly not a facsimile of the source HTML or manuscript plan. No Wayback capture timestamp is recorded until confirmed.",
      "source": "changelog"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "[3.5.0] - 2026-12-23",
+     "body": "### Added\n- Registered 10 verified official disclosure-log, transparency and official-notice pages of public authorities and record custodians, so that records released without a press announcement are captured by the weekly archive pass and show on the Watchtower timeline:\n  - Welsh Government FOI responses disclosure log and open government / transparency page.\n  - Vale of Glamorgan Council requests-for-information page (FOI and EIR route).\n  - The National Archives FOI request disclosure log.\n  - HM Land Registry transparency and freedom of information releases (GOV.UK search).\n  - Natural Resources Wales freedom of information requests page.\n  - Senedd Commission disclosure log.\n  - Audit Wales disclosure log.\n  - Cabinet Office freedom of information statistics collection (GOV.UK).\n  - The Gazette, the official public record (search and notices).\n- Each URL returned HTTP 200 to a direct check on 23 December 2026. Heneb's home page was already a target and was not duplicated.\n### Notes\n- Verification covers the URL and page identity only. A new target shows no capture until the archive worker returns a timestamp.\n- Sites behind bot protection (for example the Information Commissioner's Office, Museum Wales and Cardiff Council's FOI portal) were not added in this batch because a direct check did not return the page.\n- No change to the archive worker, its binding names, cursor records or schedule.",
+     "source": "changelog"
     }
    ]
   },
@@ -1591,6 +1727,12 @@
      "date": "2026-10-24",
      "title": "[0.1.0] - 2026-10-24",
      "body": "### Fixed\n- Add a visible, accessible stale-data warning when the embedded calendar forecast is more than 36 hours old.\n- Update both the published static HTML and the source template so a future forecast rebuild preserves the warning.\n### Validated\n- Current embedded forecast and `forecast.json` are dated 22 October 2026 16:21 BST (51 threads / 479 events); as of 24 October, they are stale. The page now tells readers to rebuild from current request data before relying on due dates.\n- No deadline dates were manually changed or represented as recalculated. The rebuild script consumes the hand-checked seed, policy table, queue and optional Gmail verification.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "[0.2.0] - 2026-12-28",
+     "body": "### Added\n- Classified case-email index: 2,164 entries (1,069 public-safe, 1,095 metadata-only), 1877 library email EV-1816 first, each entry linked to its catalogue record, search and classification filter, modal detail, device cache. No private text, personal data, subjects, sender names or CRM identifiers published; embedded CRM task identifiers stripped.",
      "source": "changelog"
     }
    ]
@@ -1655,6 +1797,12 @@
      "date": "2026-12-03",
      "title": "[1.0.2] - 2026-12-03",
      "body": "### Updated\n- Backfill 26 newly received messages (EV-2417\u2013EV-2430 and EV-2441\u2013EV-2452) dated 1\u20133 December 2026 and 15 sent enquiries/supplements (EV-2431\u2013EV-2440 and EV-2453\u2013EV-2457) dated 1\u20132 December into the central master catalogue.\n- Add the corresponding institutions to the Dartboard register, with NPCC's limited designated-function FOIA scope and unconfirmed Data Unit Wales status kept explicit.\n- Rebuild from append parts 26\u201330 so all 41 newly reconciled messages appear on the board without duplicating prior messages.\n### Added\n- Public machine-readable agent index at `/dartboard/agent-index.json`.\n- Read-only static JSON API at `/dartboard/data/dartboard-db.json`, documented by `/dartboard/openapi.json`.\n- `/dartboard/llms.txt` and a WebMCP resource manifest at `/dartboard/mcp.json`.\n- Central WebMCP search/read tools for Dartboard correspondence and institution timelines.\n### Safeguards\n- Agent access is read-only. No mailbox credentials, private email addresses, message bodies or attachment contents are exposed.\n- Snapshot, interpretation and legal-regime cautions remain visible; an acknowledgement is not treated as a substantive answer.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "[1.2.0] - 2026-12-26",
+     "body": "### Totals reconciled\n- Email domains for registered bodies are aliased to those bodies; unregistered names/domains are an explicit remainder, not separate institutions. Duplicate Modern Records Centre entry merged.\n- Header states evidence date and that status is projected to today from that evidence. Sent/received show unique messages, institution attributions and remainder. Every dropdown group is labelled on the board sector.",
      "source": "changelog"
     }
    ]
@@ -1722,6 +1870,13 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-estate/commit/8d0db39dec98e430bd8fb09ec3f73fab2e652541"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Cedwyn Estate hub: dashboard gauges/modals, catalogue slice, flywheel \u2014 Muse agent",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-estate/commit/296ddfa2eba27c19ab27036f9bda377fd59c6010"
     }
    ]
   },
@@ -1797,6 +1952,27 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-patagonia/commit/b2a0dce9c329a9f509e650ccc397c342515bddd4"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Cedwyn Park in Argentina: 129-acre estate, ideal spot marked, clear site inland+south, woodland/grass 3D map EN/CY/ES",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-patagonia/commit/c16c1c25f09fb3c77038948c85b5df32bce41780"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "patagonia: TV-remote landing, segments in modal \u2014 Muse",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-patagonia/commit/7a7a6f5dc01349dbb52c18275c284f6827553976"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "patagonia: documentary-style scene cards, hero/remote slop removed \u2014 Muse",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-patagonia/commit/e6be76a630c744e7e939942ad83f96543f45276f"
     }
    ]
   },
@@ -1866,6 +2042,378 @@
      "date": "2026-12-17",
      "title": "0.17.0 \u2014 tour completeness: 14 missing stops (17 Dec 2026)",
      "body": "- Timeline grows 40 \u2192 54 stops (data/timeline.json v0.4.0). Added: 1907\u201308\n  air-rifle club/poaching, 1923\u201324 Peace Petition, 1933 Aerofilms aerial,\n  1965 school-site conveyance, 1974 Thomas survey, 1974 petition/HTV film,\n  1975 BP Pension Trust \u2192 BP Properties conveyance (deed not held, labelled),\n  1983 GGAT warehouse fire correction, 1987 CUCAP aerials, Mar 1988 leave\n  refused, Apr 1988 eviction attempt, Jul 1988 Cadw barn photo, Apr 1989\n  Strasbourg inadmissibility, Apr 1989 listing resurvey.\n- Every new stop is dated, graded solid/dashed per existing status rule, and\n  linked to its catalogue record (EV-/MR- IDs from the 16 Dec scene-evidence\n  map; none invented). Unheld/unviewed material is labelled as such.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "0.18.0 \u2014 verbatim evidence narration, no anachronistic labels, parcel illumination (18 Dec 2026)",
+     "body": "- All 54 stops rewritten as dated-record presentation: what the record states\n  or shows, and what is not held. No narrative interpretation; no invented\n  quotations. Later records describing earlier years are dated as later records.\n- Anachronism sweep: VG41 appears only from its 16 June 1970 registration;\n  earlier stops say \"the green south of the house\". Catalogue IDs removed from\n  narration; title numbers used only from their registration dates; Parcel A/B\n  map labels no longer used in narration/titles.\n- Every stop has narration text; voice cache bumped and device-voice fallback\n  added if voice audio fails, so no stop is silent.\n- Parcels discussed in a stop are illuminated (pulsing fill + outline) for the\n  whole stop, in historic-plan, pre-split and split views.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-19",
+     "title": "0.20.0 \u2014 realistic figure scale, Netflix auto-hiding player (19 Dec 2026)",
+     "body": "- Standard-bearer figures rescaled from ~19 m to ~1.8 m (flags ~1 m wide,\n  poles ~2.3 m) so people stand proportionate beside the ~7 m house.\n- Single floating bottom player: draggable progress row over settings, play,\n  back and next round controls (48 px touch targets); year/title banner at\n  top expands to full text.\n- While playing and untouched for 3.5 seconds, controls and text overlay\n  fade out for a clean full-screen tour; tap, move or key brings them back.\n  Chrome stays visible while paused or with settings/modal/text open.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-20",
+     "title": "0.23.1 \u2014 white/grey centre controls (20 Dec 2026)",
+     "body": "- Back/skip and play/pause are inline white SVG icons on translucent grey,\n  with white borders; no black or orange glyphs or backgrounds anywhere in\n  the tour controls. Volume/action/settings icons likewise white/grey SVG.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-20",
+     "title": "0.23.0 \u2014 full-horse guide, white/grey controls, no duplicates (20 Dec 2026)",
+     "body": "- Owner's full-horse green-screen image chroma-keyed transparent, replacing\n  the cropped guide; slightly bigger.\n- Play/pause and bottom bar white/grey; scrubber white on grey, no red.\n- Centre \u21ba10/\u21bb10 seek \u00b110s within the stop, crossing to previous/next stop\n  at the ends so they always move the tour.\n- No duplicate controls: top Stops/Audio icons and settings Exit removed;\n  Stops / Audio & Subtitles / Share / Next Stop appear once, bottom row.\n- Expanded scene modal shows year and description only; tap to close.\n  Worker bfe-wales-3d v1.0.12.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-20",
+     "title": "0.22.0 \u2014 Netflix-layout controls; horseman head turns (20 Dec 2026)",
+     "body": "- Tour controls rebuilt to the owner's Netflix reference layout, portrait and\n  landscape: title top centre, close X top-right, Stops/Audio icons and volume\n  top-left, centre large play/pause with circular -10/+10 seek, thin red\n  scrubber with round head and time remaining, bottom Stops / Audio &\n  Subtitles / Share / Next Stop row. Controls auto-hide while playing.\n- Masked horseman guide slightly bigger; animated mouth removed entirely \u2014\n  he now turns his head slightly left, right and down from time to time.\n  Worker bfe-wales-3d v1.0.11.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-20",
+     "title": "0.21.0 \u2014 silver masked horseman guide (20 Dec 2026)",
+     "body": "- Ghost guide replaced, at the owner's request, by an original illustration of\n  a silver masked man on a silver armoured horse doing the talking; the mask's\n  mouth slit opens with the narration waveform. Asset served as\n  masked-guide.webp by the bfe-wales-3d worker (v1.0.10). Netflix-style\n  minimal controls unchanged. Issue #55.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "0.25.0 \u2014 2026-12-21",
+     "body": "- Welsh narration for all 60 tour stops (Techiaith Bangor Piper voice, CC0 model, no spend): Audio & Subtitles \u2192 Cymraeg. Welsh titles/descriptions as subtitles, per-stop WebVTT in subs/, audio in audio/cy/. English unchanged.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.28.4 (2026-12-22)",
+     "body": "- Qualify the March 1965 tenancy offer and source the distinct House of Lords refusal and stay to the later Commission decision.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.28.3 (2026-12-22)",
+     "body": "- Correct the citations for four manorial entries and the distinct 1547 Cydwin lease; distinguish the later catalogue description from the original lease.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.28.2 (2026-12-22)",
+     "body": "- Tighten existing tenancy, possession, registration and death entries against the Court of Appeal judgment. Separate title document dates from completed registration or amalgamation, and suppress outdated recordings.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.28.1 (2026-12-22)",
+     "body": "- Use the official Cadw disclosure to clarify the July inspection photographs; show the separate 2026 publication date and preserve the limits of the 1987 appeal evidence.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.28.0 (2026-12-22)",
+     "body": "- Add the period estimate for the farmhouse fabric, two distinct directory entries, and the separate 1941 and 1944 wartime farm records.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.27.9 (2026-12-22)",
+     "body": "- Separate press reports of Mountjoy\u2019s 1922 formation from the 1926 estate reorganisation, without depicting a parcel transfer at either stop.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.27.8 (2026-12-22)",
+     "body": "- Add the 2005 cemetery excavation report and the 2016 online dietary study as separate publication events.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.27.7 (2026-12-22)",
+     "body": "- Keep approved event dates in both tour views; add the catalogue-backed July 1908 death of John Williams ahead of the existing court-leet remembrance.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.27.6 (2026-12-22)",
+     "body": "- Distinguish the catalogue\u2019s 1739/40 assignment from the earlier 1547 Cydwin lease, and qualify the 1793 Cogan purchase as manorial context.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.27.5 (2026-12-22)",
+     "body": "- Separate November possession, the December legal and listing decisions, and the farmhouse demolition. Add the 1993 archaeology warning and correct the 1994 excavation end in the notes.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.27.4 (2026-12-22)",
+     "body": "- Correct the 1824 survey acreage note; retain the surveyed holding name in the event and keep the survey and catalogue figures separate in Sources. Skip older recordings of this event that describe the subtotal as the survey total.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.27.3 (2026-12-22)",
+     "body": "- Add the catalogue-backed Cwm Cydfin auction offering and the reported 1908 Bute court leet remembrance.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.27.2 (2026-12-22)",
+     "body": "- Add eighteen source-backed stops from the early medieval landscape to the 1992 planning decision. The first two show the landscape without depicting the later farmhouse or church. Keep the 1989 Strasbourg decision attributed to the European Commission; leave that clip silent rather than playing the earlier wrong attribution.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.27.1 (2026-12-22)",
+     "body": "- Give all 60 existing events a brief, one-sentence description in the tour and reader; keep detailed evidence and recording transcripts separate.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "0.27.0 (2026-12-22)",
+     "body": "- Keep the 60 historical events and add separate story tracks, source notes and a readable tour without WebGL.\n- Follow recorded narration to five sourced map locators, with overview views where the parcel is not established.\n- Separate the event card and map mode on phones; improve keyboard and reduced-motion support.\n- English remains readable. The existing Welsh and Spanish recordings are available without a live voice service.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "0.30.0 (2026-12-24)",
+     "body": "- Narration plays on every stop in English through the device voice; the Welsh and Spanish recordings fall back to the device voice when a clip is missing.\n- Keep the floating player clear of the phone bottom browser toolbar and home indicator using the visual viewport and safe-area insets.\n- The horseman hides with the player controls after 3 seconds of inactivity and returns on the next touch.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "0.35.1 (2026-12-25)",
+     "body": "- Fix audio autoplay regression: narration plays on page load (playing state set before speaking, cancel/speak deferred, voiceschanged + timed retries, first tap/key/click anywhere unlocks and speaks current stop if browser blocked pre-gesture speech).\n- One level/map selector only: duplicate Era/map select removed from Settings; selector is a gear icon opening levels 1-12 + UK H3 map + Llandough detail.\n- Preserves 1667 start, year + one-line, Street View/people.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "0.35.0 (2026-12-25)",
+     "body": "- Tour begins in 1667 on page load and tries to autoplay (visual playback always; device-voice narration attempted, first tap unlocks it if the browser blocks pre-gesture speech). Prev/Next event and scrub reach all the way back before 1667 and forward to today.\n- Levels dropdown: Level 1 latest map/terrain/buildings, then descending eras grouping major parcel redraws, demolition and development (post-demolition, 1988, BP/Ideal, 1950s-70s, 1939-49, 1928, 1877 severance, 1800s tithe, 1700s, 1667 origin, before 1667). Selecting a level jumps to its first stop; terrain/buildings/parcels follow that era, later buildings hidden in earlier levels.\n- Separate UK map in the same dropdown: entire UK as Uber H3-style hex wireframe, unpopulated except Llandough/Leckwith (Cedwyn estate) highlighted with landscape; toggle back to Llandough detail.\n- Preserves v0.34.0 Street View/people and v0.33.0 year + one-line, no modal.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "0.34.0 (2026-12-25)",
+     "body": "- Street View works: stands with the crowd at the current stop (police line / bailiffs / gate viewpoints), walk up to a figure to see who the record says they are, no walking through walls, leaving Street View no longer freezes the tour.\n- Documented people layer restored (people-npcs.js had been truncated, so police, bailiffs and family figures never loaded).\n- Street View button no longer overlaps the Playback / Interactive switch.\n- Preserves v0.33.0: event-year one-line narration, no detail modal. Merges PR #66 (Claude), completed and deployed on owner instruction 25 Dec 2026.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "0.33.0 (2026-12-25)",
+     "body": "- Owner direction: each stop says what happens in its own year in one line (1667 reworded from a later account to the event year, same flaw class audited across stops); narration and subtitle are marker year + one-liner only, recorded long clips no longer played.\n- No detail modal on click: Sources dialog removed; reading list shows year + one line.\n- Street View toggle sits next to/under the Playback/Interactive toggle (npc.js now waits for the mode toggle timelapse.js creates after data load).",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.41.0 \u2014 26 December 2026",
+     "body": "- Reversed the map stack so the newer historical plans sit above the older plans, with 2020\u201322 LiDAR fixed as the bottom reference layer.\n- Replaced the single-map/follow/exploded selector with independently visible map rows and per-map opacity presets (0.1\u20131.0); defaults step by level (0.1, 0.2, \u2026).\n- Removed explanatory copy from the map-layer control and fitted the compact layer list to the available screen height.\n- The current-day Google Maps image layer is not yet present in the repository and remains to be supplied/added as Level 1.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.40.0 (2026-12-26)",
+     "body": "- Owner correction: schematic redraw planes removed. The green contoured terrain is the base level; each of the nine layers is the owner's actual uploaded map photograph (1824 Stewart, c.1841 tithe, 1890 glebe, OS 25-inch, OS 1:25,000, 1939 pink, red-outline, WA231076, LiDAR), cropped of phone/browser chrome, draped over the terrain heightfield and aligned on St Dochdwy's church, with every parcel picked out in a different fluorescent colour (fill + outline traced from the visible boundaries, estimate).\n- Zooming out explodes the stack (spacing grows with camera distance) so all nine real maps are visible at once; zoomed in, selecting a layer drops it onto the terrain stack and pushes every layer above it ~1,400 m up, practically out of sight looking up, with smooth height animation.\n- Selector is now a map icon at top-left opening a dropdown (All layers exploded / Terrain only / each map, follow-tour-year toggle); the old checkbox panel and 'Map layers' pill are gone. Settings gear stays top-right for tracks/settings. Year flash offset clear of the map icon.\n- Alignment remains photograph estimate by church anchor + scale, not georeferenced; do not measure. Tour, subtitles, track colours, continuous playback, NPC rings and computed UK H3 preserved.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.39.1 (2026-12-26)",
+     "body": "- Top Playback/Interactive toggle fades after 3s untouched, reappears on touch/move/key. Year flashes top-left when narration begins, fades after 4s. Year description reveals word-by-word bottom-middle as narrated (timing-estimate sync, current word highlighted). Sandwich/H3/close/gear/year-one-line/no-modal/continuous preserved.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.39.0 (2026-12-26)",
+     "body": "- Two owner maps added to sandwich in chronological order: c.1841 tithe copy D/D Xif 61/13/1 (Village of Landough, Great House Farm, blue/pink/red/green, parcels to 126; pencil '1812?' unproved as tithe maps post-1836) between 1824 Stewart and 1890 glebe; and 2020-22 Welsh Government LiDAR DataMapWales DTM/DSM (OGL, terrain already LiDAR-based) as top layer. White polygon labelled missing/unrendered LiDAR segments with base map showing, not a structure; giant structures suspected/unproved, settling labelled DTM + HER search. Close/gear fix preserved.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.38.1 (2026-12-26)",
+     "body": "- Map layers panel now closes: large 52px \u2715 tap target, Esc key, and tap/click outside the panel (backdrop) all close it; a 48px 'Map layers' pill reopens it. Settings gear hidden during the loading screen, shown only after the world is ready. Sandwich layers, computed H3, year + one line, track colours and continuous playback preserved.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.38.0 (2026-12-26)",
+     "body": "- Exploded map sandwich: one terrain/map plane per identified map, earliest at the bottom (1824 Stewart plan 19; 1890 glebe plan 27651 OS 160/162/163 = 7.51 acres; OS 25-inch Ty-mawr 70/71/72; OS 1:25,000 1937-1961; 1939 DBDT/123/7 pink 5.30 acres; undated red-outline Ty mawr 70=.800/46=2.500; WA231076 subdivided title plan). Multiselector checkboxes + Go buttons; follow-tour climbs layers as playback year advances; zoomed out layers explode apart, zoomed in only the active layer drapes. Virtual pole through St Dochdwy's church anchor (tithe alignment RMS 6.8 m, church residual 5.6 m), orange kink south for the medieval church demolished 1820, present church 1866. Planes are schematic redraws from owner photographs, labelled estimate, not georeferenced scans and not to be measured. Year + one line, track colours, continuous playback, NPC rings and computed H3 preserved.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.37.2 (2026-12-26)",
+     "body": "- UK map is now a camera-following computed H3 grid: drag to move, scroll/pinch to zoom, resolution follows zoom (3-9), cells are real h3-js 4.1.0 indexes (Apache-2.0) for the viewport, bounded at 900 cells (resolution drops until the count fits). Label shows resolution, cell count and the Cedwyn home cell index for spot-checking; window.__w3dH3 exposes res/count/home/cellAt. Playback unchanged: year + one line, no modal, continuous, track colours, NPC ground circles preserved.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.37.1 (2026-12-26)",
+     "body": "- 1793 stop updated to completed research: \"1793 \u2014 Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for \u00a319,000: lordship and chief rents pass, Great House freehold not named.\" Classification lordship primary, other/multiple secondary (advowsons, chief rents, Kibbor/White Friars); no ownership dot, because the tracks model has no GAP badge and a dot would imply a proved Great House freehold transfer (unnamed messuages remain a GAP in the stop text); no tenant/occupancy change. Updated timeline, revival, Welsh/Spanish locales, subtitles, reading list, weekly-content slot and hash-named weekly pack + index.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.37.0 (2026-12-26)",
+     "body": "- Subtitles colour-coded by track (ownership/freehold, lordship, tenant/virtual freeholder, occupancy, other/multiple): primary colour on border and year, dots for every track a stop touches, key in Settings. All 237 stops classified in `data/tracks.json` and in each stop's `tracks`/`primaryTrack` fields; held 244-stop bundle (#57) not published, stop count unchanged.\n- 1793 corrected to the provisional lordship wording: \"Bute buys Cogan/Cardiff estates; Llandough lordship link to be proved\" \u2014 no farmhouse/fields conveyance claimed.\n- Continuous playback: scrub, Prev/Next, skip and event-stepping while playing keep playing and narrating from the new stop; toggling Interactive or Street View no longer pauses narration or progression; autoplay at 1667 with first-tap audio unlock, and a speech watchdog so a blocked utterance cannot loop the same year.\n- All large people removed (standard-bearers, guide figure, idle pottering) and UK/Welsh flags removed. Cast NPCs are human-scale, appear only while the narrator talks about their stop with an animated pulsing ground circle, and disappear after the stop. Year + one line only: substory and people caption lines removed.\n- Levels, single gear selector, genuine UK H3 cells and Street View preserved (#64 not duplicated).",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "0.36.0 (2026-12-26)",
+     "body": "- Farmhouse and T\u0177 Mawr GLB appear only from the 1667 stop through the 6 Dec 1988 demolition stop; hidden on 1535\u2013c.1650 and after demolition. Pre-housing eras stay free of modern housing.\n- Guided Playback, Interactive and Street View are mutually exclusive: Interactive and Street View pause narration and the timeline. Narration ducks the background score via the existing `__w3dDuckMusic` hook; mute/stop clears both tracks.\n- Single-active historical map dropdown restored in Settings (the v0.35.1 Era-row removal had hidden the npc.js radios). Tour auto-selects the applicable map until the visitor chooses one. Adds Church of England slots EV-0316 (awaiting archival scan) and ECE/6/3/372 plan 27651 (awaiting geometry) without inventing parcels.\n- One Google Maps-style Settings panel: trees, roads, terrain, labels, sound, period overlay, go-to, plus a Time-machine 3D world layer switcher (present-day satellite style). Footer version is 0.36.0.\n- UK overview draws genuine Uber H3 cells at resolution 4. house-model.js matches issue #42 church-side placement and gravel-yard fade. Trees keep instancing with a slightly richer crown. Map-week flywheel loader sits beside the weekly-content pilot.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "0.48.0 \u2014 27 December 2026",
+     "body": "- Share preview fixed: canonical address, Open Graph and large-card Twitter tags with the real Wales tile image, and a description that matches the tour as it now works (237 stops, year and one line, four track colours, nine real map layers) instead of the removed click-a-banner behaviour.\n- Stop denominator everywhere it helps: Events panel and button say how many stops there are, each subtitle announces \"Stop N of 237\" to screen readers, and Share includes the current stop position with its deep link.\n- Left and right arrow keys step to the previous and next event (not while typing, in a dialog, or in the reading list); Prev/Next buttons say so.\n- Legend corrected: no Union Jack standards or flags are drawn, so the key no longer claims they mark anything; outline colours and green occupation figures are what is shown.\n- Mirror fallback named in the footer: https://unclehowell.github.io/cedwyn-wales-3d/ (verified serving v0.47.0 on 27 Dec while the main site was down), so visitors have somewhere to land when bucklerfamily.estate hits its limit. Federated slice manifest, slice builder and flywheel added under data/, tools/ and FLYWHEEL.md.\n- Static footer version is current (0.48.0, as of 27 December 2026) even before scripts run, instead of the stale 0.37.1 the script had to patch; reading list heading counts all 237 events and says the tour begins at 1667 with earlier stops behind Prev/scrub.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "0.47.0 \u2014 27 December 2026",
+     "body": "- Playback pinch-zoom locked: a pinch (or ctrl-wheel) in playback no longer zooms the page or camera; it opens a modal \u2014 \u201cIt looks like you want to interact. Switch modes?\u201d Yes switches to Interactive, No stays in playback.\n- On load every map layer is hidden (opacity 0) and both skewer poles are hidden, except the latest/most recent map (2020\u201322 LiDAR) at opacity 1. Choosing a preset brings the poles back. Playback shows only the narrated era layer, no ghost stack.\n- Sandwich expansion is minimal by default (4 m between levels, lowest map 2 m above the green ground) so the map sits as close to the green terrain as possible; Explode slider still opens it up.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "0.46.0 \u2014 27 December 2026",
+     "body": "- Map presets replace solo: left rail 1\u20139 oldest first, tap preset N shows that map and every higher-numbered (newer) map at opacity 1 with lower numbers at opacity 0, aerial from the top of the house skewer looking straight down, house as universal centre. Long-press still gives that map's opacity slider to fade river/church/farmhouse against the level below.\n- Clean terrain base under the stack with no map data on it at all \u2014 no parcel silhouettes or outlines, plain green / black / white / invisible only; every map remains aligned/scaled/oriented on the house skewer plus the Ely U-bend skewer (church where the river is off-frame). Church/river may have moved historically \u2014 labelled in the panel and preset subtitle; alignment remains a photograph estimate, not georeferenced.\n- One standard big year size top-left in playback, interactive and map-preset modes, fading after 10 seconds, with the description as a subtitle. Subtitles and playback narration strip initial year numbers; clock year overlays on the maps are one standard size.\n- Interactive street view: no bottom-right controls; joystick bottom-middle only.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "0.45.0 \u2014 27 December 2026",
+     "body": "- Two-skewer map alignment: every level's scale and rotation are now solved from house pin -> house anchor plus a second pin (Ely U-bend apex where the river is in frame, church where it is not), so fading between levels keeps house, church, barn/courtyard west of the house and the Ely bend registered instead of drifting. Several house pins that sat on the church or midway were corrected. Crisp vector silhouettes (house, church cross, barn/courtyard, Ely ring) and cylinder parcel edges stay sharp over the enlarged photographs; texture anisotropy is maxed. Still a photograph estimate, not georeferenced \u2014 church/river genuinely moved historically.\n- Year overlays at clock positions round the house skewer (oldest 12 o'clock, next 1, ...), big in aerial view, never overlapping. Left rail toggles 1-N oldest first: tap solos that map in aerial view (others opacity 0), long-press/right-click reveals its opacity slider to fade the map below in.\n- Green contour base can be green / black / white / invisible (panel select); contours keep their own all-levels toggle.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "0.44.0 \u2014 27 December 2026",
+     "body": "- DataMapWales LiDAR test added to the existing single selector: DTM (bare-earth terrain), DSM (surface features) and hillshade, real Welsh Government LiDAR 2020-2023 1 m COGs clipped to a 3 km Llandough/Dinas Powys window (EPSG:27700 x315500-318500, y170500-173500), OGL v3.0, source links shown with each layer.\n- White-polygon test: nodata is 0.0% in all three products in this clip, so the pale polygon in the earlier viewer screenshot was missing/unrendered viewer segments \u2014 absence of data, not terrain and not a structure. Missing data renders magenta-hatched, never terrain-coloured; claimed giant structures remain unproved.\n- One selector, year + one-line playback, exploded sandwich, OS OpenData and UK H3 preserved. Sources: https://datamap.gov.wales/maps/lidar-viewer/",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "0.43.0 \u2014 27 December 2026",
+     "body": "- Exploded sandwich rebuilt as owner directed: every map is its own level with its own flattened terrain model (heightfield slab + skirt, relief \u00d70.14) and its real photograph draped on that model; hiding a level hides its terrain with it. Levels stack newest (Level 1) above oldest with LiDAR at the bottom, 46 m apart by default (Explode slider 0\u201390 m): side view is the exploded sandwich, top view aligns every level's house on one vertical line.\n- The pole now runs through the HOUSE (T\u0177 Mawr anchor), not the church, with a house marker on every level; no 1820 church-move kink. Each photograph is house-anchored with recalibrated width/rotation (several maps were roughly double scale, e.g. OS 25-inch 480 m \u2192 250 m, red-outline 480 m \u2192 150 m, 1939 pink 950 m \u2192 480 m) so aerial alignment is far closer; still a photograph estimate, not georeferenced.\n- Map panel fixed: fit-to-content height (no full-screen empty space), large 48 px \u00d7 close button, Esc and outside-tap also close. Per-level opacity is now a 0\u20131 slider including 0, so peeling Level 1 (then 2) to opacity 0 reveals the level below as you zoom down into the stack; \u25ce flies to a level; Top view / Side view buttons frame the sandwich.\n- Contour lines (2 m thin, 10 m bold, marching squares on the heightfield) draw over every level's map, toggled for all levels at once from the panel and synced with the Settings contours checkbox.\n- Street view stands on the closest clearly-visible level only: that level is isolated and un-f",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "0.42.0 \u2014 27 December 2026",
+     "body": "- OS OpenData current-day base map added to the existing levels/maps selector: OS Open Zoomstack 2026-12 PMTiles from the Portolan mirror (https://source.coop/portolan-mirrors/os-opendata), OGL v3.0, attribution \"Contains OS data \u00a9 Crown copyright and database right 2026\" shown on the map. Lazy-loaded only when selected; tiles are range-read directly from Source Cooperative, bypassing the Cloudflare Worker quota. Historic real-map layers, tour, track colours and UK H3 preserved. Levels cache key bumped so the new selector actually serves.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "0.41.1 \u2014 27 December 2026",
+     "body": "- Corrected the red-outline plan's date to **Undated**; the previous 1970 label was unsupported.\n- Removed the stale single-select reference that caused a boot-time error after the new layer controls were created.\n- Made the layer panel dismissible by tapping unused panel space, and tightened row sizing on short screens.\n- Updated the layer asset cache key and release version to 0.41.1.\n- The current-day Google Maps image layer is still outstanding; the highest dated map remains the 1989 WA231076 title plan until a legitimate Google Maps image source is added.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.61.0 \u2014 28 December 2026",
+     "body": "- Owner 23:36: interactive mode defaults every map layer to opacity 0 with\n  the green terrain base at opacity 1 as the solid ground; click a year to\n  raise that map's opacity from 0, long-hold selects it bold with others at\n  their set opacity. Boundary flags much smaller (6.6 m total, under the\n  7.2 m farmhouse top) and standing on the green base terrain, not on any\n  map layer.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.60.0 \u2014 28 December 2026",
+     "body": "- Selected map layer linework now screen-space bold: dilation scales with zoom so parcel, building and river lines stay about 7-9 px wide at pulled-back framing instead of thinning to a hairline; selected edge alpha strengthened.\n- Long-hold to select a year: 400 ms to 350 ms.\n- Boundary marker flags: alternate radial stagger (60 m out, 26 m higher) so numerals no longer hide each other; equal angular spacing kept.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.59.0 \u2014 28 December 2026",
+     "body": "- Boundary flags: bright yellow/pink grounds with bold black numerals, screen-space sizing so numbers stay legible at pulled-back portrait framing; stack framing margin widened so both silhouettes stay in frame.\n- Selected layer linework genuinely bold: wider dilation ring plus alpha boost for the selected layer only (parcel, building and river lines thicken).\n- Aerial ground fades translucent (0.22) in Interactive stack view; opaque restored in playback and street view.\n- Year-button long-hold 480ms \u2192 400ms with 28px drift tolerance.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.58.0 \u2014 28 December 2026",
+     "body": "- Interactive and year selection frame the whole stack and both flag silhouettes straight down (portrait fit), instead of staying in playback close-up.\n- Selected layer bold; every other layer capped at a quarter strength and at most its calibration opacity. Calibration 0.1\u20130.9 applies when nothing is selected. Ground translucent in interactive stack view.\n- Blue sheets removed: no blue wash in the wireframe shader (river in layer colour), 2022 layer pale silver not sky blue, 1900 green not cyan, Ely ring/pole cream, fill interiors near-invisible.\n- Long-hold select robust at 480 ms (pointer capture, no cancel on drift, timestamp fallback); click still opacity.\n- Marker flags smaller (64x40) for the pulled-back framing, numbers still readable.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.57.0 \u2014 28 December 2026",
+     "body": "- Saturated fills removed: map ink shader is edge-only (fill interiors fade to a faint tint, linework bold in layer colour, river blue only on the line); occupancy parcel overlay defaults to 0 on load and its fills are near-zero with outlines kept; terrain overlay gain and water sky-reflection reduced so no blue wash covers playback; parcel/terrain/base fills near-zero. Calibration 0.1\u20130.9 stacks faintly looking down.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.56.0 \u2014 28 December 2026",
+     "body": "- Wireframe fix: photograph ink threshold tightened so coloured parcel fills and LiDAR hillshade no longer flood as solid colour; only parcel lines, buildings and river read, in layer colour. Terrain slab capped at 0.05, skirt invisible, parcel fill 0.015, year labels half strength, farmhouse marker follows level opacity \u2014 calibration 0.1\u20130.9 now applies to everything on the level. Tree blobs off in Interactive. Numbered boundary flags laid flat and enlarged (120 m) so numbers read looking down, with a self-test count/bounding box.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.55.0 \u2014 28 December 2026",
+     "body": "- Wireframe shader fixed: white and coloured parcel fills are transparent; only dark linework, buildings and river render bold in the layer colour (dilated), calibration opacities 0.1-0.9 stack faintly. Terrain/skirt/parcel fill no longer wash solid colour; occupancy overlay clean on load.\n- Numbered boundary flags fixed: register coordinates are offsets from the house anchor (were plotted absolute, off-terrain); flags larger, depth-test off, portrait framing pulls back to show terrain and both silhouettes.\n- Undated year button full width inside safe area; any touch on the rail re-arms its 5 seconds.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.54.0 \u2014 28 December 2026",
+     "body": "- Occupancy/parcel overlay opacity 0 by default on page load (overlay off until switched on).\n- Day by day button removed entirely, wherever it is injected from.\n- Calibration stack: every map resized and rotated about the house skewer as the fixed centre axis (farm buildings first, church second, Ely U-bend last); selecting a level sets level 1 = 0.1, level 2 = 0.2, \u2026 level 9 = 0.9 looking straight down, so buildings, church and river trace through the stack. Sliders still raise any level.\n- Wireframe maps: white in every map photograph is now translucent; parcel lines, buildings and river read as bold lines, one bold colour per layer (2022 light blue, 1989 pink, undated yellow, 1939 green, 1937 orange, 1900 cyan, 1890 red, 1841 violet, 1824 yellow), year buttons bordered in their layer colour. Honest per-layer note: retraced parcel polygons are recoloured per layer on all nine; the photograph linework itself is white-to-translucent chroma treatment with coloured edge emphasis on all nine \u2014 no layer is claimed as a full hand retrace of every line.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.53.0 \u2014 28 December 2026",
+     "body": "- Numbered boundary marker flags on the terrain (owner direction): 40 flags equally spaced on the two silhouettes \u2014 1\u201324 around Llandough (outer extent of the held 1824 parcels), 25\u201340 around Leckwith (approximate silhouette, GAP: no Leckwith boundary geometry held yet). Human-scale poles, readable from bird's-eye; owner-directed markers, not national flags.\n- Parcel elimination register started (data/parcel-elimination.json): 38 entries \u2014 36 parcels on the 1824 map ordered outer-first by degree of separation, plus Coed Sion Hywel and Leckwith Common. Family working presumption recorded as a hypothesis to be tested parcel by parcel, not a finding: each parcel stands as presumed estate until disproved by an instrument. Unread parcel names are GAP with the settling record named; nothing invented.\n- Alignment flywheel folded in: 1824 house pin onto the farm buildings, second pin Ely\u2192church (rotation \u221234.8\u00b0 \u2192 +0.6\u00b0); 1841 house pin onto the farm-building range centre; 1890 junction pin onto the drawn junction with acreage scale (width 259\u2192683 m, rotation \u221212.3\u00b0 \u2192 +6.4\u00b0). Farm buildings first, church second, river last. Pins remain photograph estimates.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.52.0 \u2014 28 December 2026",
+     "body": "- Map alignment re-measured on the farm buildings, which do not change: house and church pins moved onto the building centres in the 1824, c.1841, OS 25-inch, OS 1:25,000, 1939 and WA231076 photographs; one house-to-church offset (8 m east, 56 m south) used on every church-pinned map so scale and orientation trace across levels. The c.1841 tithe Ely pin was on the wrong bend (its north arrow points right); moved to the Ely loop south-east of the village in the image. Pins remain photograph estimates, not georeferenced.\n- Green square fixed: the 2.6 km green terrain base sat 2 m under the lowest map and its hills rose through the stack, hiding the river and contour lines. It now sits well below the stack, writes no depth, and draws first; per-level green terrain likewise draws under its photograph. River and contours stay visible.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.51.0 \u2014 28 December 2026",
+     "body": "- Every chronology event held is now a stop: 32 added, 269 total (was 237), including GAP stops where the missing record itself matters (1667, 1877, 1916, 1928, c.1951, 1971), Knapp June 1950 and the 11 May 1950 sale, Penarth rating records conflict, Cardiff Castle furniture family account dated 28 Dec 2026, Alfred probate 8 Mar 1928, Mountjoy incorporated 27 Feb 1922. Track colours and dots kept; surface unchanged: 1667 start, year + one line, no modals, Interactive stops playback.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.50.3 \u2014 28 December 2026",
+     "body": "- Selected year button label readable again (was cream on cream); left buttons vanish completely after 5 seconds, no sliver; Street view button no longer overlaps the Playback/Interactive pill on a phone.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.50.2 \u2014 28 December 2026",
+     "body": "- Owner direction: toggling to Interactive stops playback; toggling back to Playback resumes where it stopped.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.50.1 \u2014 28 December 2026",
+     "body": "- Interactive toggle fixed: the tour layer override was forcing Playback back on every 600 ms while playing, so Interactive could never be switched on. Interactive now stays on while the tour plays; the narrated era still owns which map layer shows.\n- Year label moved below the top options so it no longer overlaps the Playback/Interactive pill on a phone.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.50.0 \u2014 28 December 2026",
+     "body": "- Alignment fixed (owner was right: the maps did not align). The photograph offset had the wrong sign north\u2013south, so the house in each map missed the house skewer by up to about 660 m (1841) and 607 m (1824). Now the house pin lands on the skewer and the second pin (Ely bend, or church where the river is off-frame) lands on its world offset on every level, proved map by map by tools/check_alignment.py (worst residual 0.0000 m). Pin positions in the photographs remain estimates; church-pin maps (1900, 1937, 1939, undated, 1989) align house and church exactly, Ely-pin maps (1824, 1841, 2022) align house and river bend.\n- Maps ordered 1 = top to 9 = bottom, newest on top: 2022, 1989, Undated, 1939, 1937, 1900, 1890, 1841, 1824. Selecting a year makes every map above it disappear; it and every map below stay (select 3 and 1\u20132 go).\n- Left year buttons only in interactive mode, and only for up to 5 seconds after the screen is touched.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "0.49.0 \u2014 28 December 2026",
+     "body": "- Owner direction: text modals scrapped. No settings, house-evidence, map-panel, Events, Audio or pinch modal; a pinch in playback now simply switches to Interactive. Only year labels and subtitles with a brief description of the event being narrated remain on the tour surface.\n- Left buttons are named by map year (1824, 1841, 1890, 1900, 1937, 1939, Undated, 1989, 2022), not 1\u20139. One click opens that year's opacity; long hold selects that year and every newer map \u2014 the inverse of before.\n- One farmhouse model only: every map level repeats the longstanding tour farmhouse (12 \u00d7 6 \u00d7 6.2 m walls, pitched slate roof, chimney, barn) at exactly the same shape and size, never scaled to the photograph. The alternate white-box/red-cone marker and barn glyph are gone; church glyph fixed size.\n- Playback/Interactive and Street view sit all the way at the top and disappear together after 3 seconds untouched; the left year buttons disappear with them when nothing is being selected, and return on touch, move or key. Subtitles sit all the way at the bottom, player dock above them.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "0.62.0 \u2014 29 December 2026",
+     "body": "- Clicking a year now visibly opens its opacity slider beside the button\n  (fixed position, labelled year + percentage, persists while dragging;\n  plain click/keyboard activation works as well as tap). Dragging fades\n  that full map layer in/out over the green base.\n- Selecting (long-hold) or opening a year's slider frames that layer's\n  full extent looking down, so small-extent layers such as the 1900 OS\n  crop (~260 m across) fill the view as bold parcel/building/river\n  wireframe instead of a small tile at the farmhouse in whole-silhouette\n  framing. Slider-raised layers get the same bold treatment as selected.\n- Defaults unchanged: Interactive all maps opacity 0, green base 1,\n  small flags on the base, playback unchanged.",
      "source": "changelog"
     }
    ]
@@ -1996,6 +2544,209 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-familytree/commit/741e35f93b338b608cba8738c358b97b829e2248"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Family tree v0.10.0: page loader applies the dated evidence overlays on top of people.json (relative-first fetch, link basis and sources in the detail sheet)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/653ce4195abd78250a4cb74a974a3d50e21ea49d"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Family tree v0.10.0 evidence overlay d5: the blank husband placeholders, the 1939 John's parents blank, and the version record",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/1a4d1f074c17657711f5182f5c405e80353b5850"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Family tree v0.10.0 evidence overlay d4: patches for Mary Williams, John Williams, J. Harris, M. Buckler, Emilia Williams, Jenkin Rees, Elizabeth Williams and Catherine Matthews",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/d26cb6f4a8b688d7015d65b30d0155975ba4b5f3"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Family tree v0.10.0 evidence overlay d3: Thomas land-history leads (Catharine, Daniel, Alfred) and the blanks for John the elder's parents",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/3ba6e3aee88151c5fb7351589318bcbe3e660755"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Family tree v0.10.0 evidence overlay d2: James Matthew, Henry Matthews, and Catherine Matthews's unnamed daughter and granddaughter",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/0cf9263931e626037dba1f6f314ebe3939b0c966"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Family tree v0.10.0 evidence overlay d1: Thomas Rees, Emilia's elder sister blank, Nancy's brother John, Cerita Seamore lead",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/59dc3847d8eaa8d53d6ebd5f2aaf8fad0a48eb15"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Family tree v0.9.0 evidence overlay, part C: patches for Nancy, Fred, Billy, Bucky and the five sisters",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/f0ad31d73742f3ac71df55c74bf53ec89740c5b0"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Family tree v0.9.0 evidence overlay, part B: patches for John Williams the elder, Amy, John of Great House, Mary, John III and Ellen",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/fcddaf7a52b6f3f9d9256ef3787be64e4b4fc145"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "Family tree: colour connector lines red for people who lived at Great House Farm / T\u0177 Mawr and thicken by years lived there",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/ce5f3bbb1511d8bd6193adc4e61258027fe5feb1"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "Family tree v0.11.0: evidence overlays for the twenty-two December findings (Ellen's 1913 marriage, the three Johns, Amy 1864, Emilia 1853, Catherine Matthews lead)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/cbaefc98fe9bda8bb940151041018df5fc6f928d"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "Explain Rhys Buckler's stated succession position in his family record",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/ace073f7bce0019ccd884d6d6fb4f7981f47b77c"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "Name the stated heir and family-tree owner at their request",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/037ea52078d02a3a4ce03ec17050db86cb90eb9a"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "Redesign pedigree around the direct house succession line",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/f26a0f0f9d10f20ca6665ff98fa22dbcca0845fd"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "Place Branwen and Jeff on a separate marriage row",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/c4796f3917066732c8d28ee19c11e98ec426ff9a"
+    },
+    {
+     "date": "2026-12-22",
+     "title": "Separate remarriage connectors from sibling rows",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/dd78b43ead7e87bf0ac4e78ac00e6feec63ef057"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Remove one-time family tree view patch workflow after applying fix",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/4a3f31c186df0e612b120435a9331f4c178cef3b"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Family tree: initial view centered on a real person; constant 2px lines and outlines",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/e5be7fc0db933e73ef5990e1acf83624cae487a4"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Add one-time workflow to patch family tree initial view and constant line widths in source index",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/35bb79304a4589ca18f4f6677d481c6975e61563"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Family tree: add non-overlaid people-v2.json copy of base people data for live rescue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/b73ea46a1f42f7536d5fe4f4a0c4899ec3db53fc"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Family tree: names 40px, dates 30px, gen labels 26px; constant manor line/outline thickness 2px; fit layout; safe render fallback",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/a058f27ac4fcd7556b5fa996f3e8483bf83775a8"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Family tree: bigger text (names 27px, dates 22px, gen labels 20px) and closer starting zoom",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/311d91d35915de2534944d4e2c1718eb39a8ae6b"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Family tree: outline thickness of each person varies with years lived at Great House Farm / T\u0177 Mawr",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/d290a6383463f018c6f8241c066b45696f162816"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "Family tree v0.12.0: distinct dashed placeholder boxes, PLACEHOLDER tag, gap-address line, no manor highlight on placeholders \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/48f90b1332ebe5eacedb0fa1b3979424cf62e430"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "Family tree v0.12.0: labelled placeholder people for gaps (parents, spouses, siblings, 1923 son, 1939 tenant reading) \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/2a11a96fc520d8c1e92d724be19c341ebba872a5"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Dragnet expansion: capture all details for everyone, Catherine first",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/386e8bbfac76f1872d66d0982cdc597516a9745b"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/22d62daabb6ab49a85a4040964e6576e4d3cd445"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Family tree: remove E-books/email/Page versions, 9px label floor, dragnet flywheel + slice, privacy initials",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/a87ec6487395bb0c59e9c438687b248fa2a33674"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Family tree v0.13.0: load Janet Williams 1885 marriage + Rev Thomas Hill Lowe via the already-listed people-2026-12-24.f.json slot (same data as overlay g) \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/d1913cea55e7f8456171a113c940079f3576dd98"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Family tree v0.13.0: Janet Williams (PE-0021) annotated with her 1885 marriage to Rev. Thomas Hill Lowe; Rev. Thomas Hill Lowe (PE-0032) added; overlay g (and the page's already-listed f slot) \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/739791824e6cbda89f1193f5fb6b512854c4b743"
     }
    ]
   },
@@ -2118,6 +2869,76 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/4beb597c79430a4b0f683f83f8a10e1d96f1f37e"
+    },
+    {
+     "date": "2026-12-19",
+     "title": "KF-12/KF-13 cards: exact newspaper advert dates in titles and source fields - Muse",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/8322f467ff5b77548d053698559896baaf4b70af"
+    },
+    {
+     "date": "2026-12-19",
+     "title": "KF-12 Jenkins 1932/1939 adverts; KF-13 Miss Rees 1890 and D. Thomas 1937 adverts - Muse",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/4a1311a1fbbe618dcbf51000f23a88ef59a39893"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Leckwith ingest KF-52/53/54 pages (owner approved 21 Dec) \u2014 Muse",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/9af391446355b184e33bc981457d6ac7b8a08b82"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Kissed Frogs: add detail viewer for quarantined local-name cards",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/a15050c21d9551ffe2cf32c5c4ecbad95d3f364b"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Kissed Frogs: load quarantined local-name cards (KF-109 to KF-163) into the register",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/77f11a8e20d228be2a16a2eee51c0e4879d38c6a"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Kissed Frogs quarantine: add Llandough/Leckwith local names (part 2, KF-137 to KF-163)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/effae21b9d100d5d6e5e89023e0c8c9a4ae10b3e"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Kissed Frogs quarantine: add Llandough/Leckwith local names (part 1, KF-109 to KF-136)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/fc7041c7e133ef8a11566409012443b7c341e05e"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "local-names.html: load the 26 December quarantine batch (KF-164, KF-165) \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/fbc3c512354eae42647e07a492576f0c403a7f44"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "Kissed Frogs quarantine: add OCR-only variants Grest Mouse Farm and John Willings (CE-2026-0437) \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/0fd49df3b43bb3c721e530af6b9b371f92452dc2"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "KF-35/KF-13: Llandough Farm title/occupancy account, Thomas dairy tenants, Daniel/Alfred distinction",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/578bd5f9487aa4fe2e9656640e5b42b19a167d23"
     }
    ]
   },
@@ -2299,6 +3120,216 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-blog/commit/e311767e3bd350daee276de78b02f125d6febd56"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast ep2 Spanish audio complete single-part player fix",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/c8b4c51f9af07aa20698695db01ae81b57e0320e"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-es.mp3.b64.part1",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/1942f64a19584b791582b30b9ff91c323cce1a83"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-es.mp3.b64.part0",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/78337c3f3ff1d23729c5d3b175c914e1394592ea"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-26-the-church-pole-es.mp3.b64.part4",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/bf31ea4dedc89180238096544e5d965884867a10"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-26-the-church-pole-es.mp3.b64.part3",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/c043a55944dbe514dd72edefec1d78190e429f83"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-26-the-church-pole-es.mp3.b64.part2",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/4aa9e4e86ff1ac42d4f599f3ee8127386c8469f9"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-26-the-church-pole-es.mp3.b64.part1",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/d48fbe87ffc66ecf1d785a1a2e5accd487c4bcad"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-26-the-church-pole-es.mp3.b64.part0",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/a7e5790a6aec9c03c03ca494d5982ca97d901c72"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-en.mp3.b64.part3",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/740d6d1cdff46c9882167408be671e7e50470c25"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-en.mp3.b64.part2",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/9c20775a555a24bb4e48304fe1b62d430760a509"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-en.mp3.b64.part1",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/c23510c5d85afa35a4ae31514cb17da40c791ac6"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-en.mp3.b64.part0",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/b3ba85f7c5f28804eeea3d52db73f9b0e930bcf3"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-26-the-church-pole-en.mp3.b64.part4",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/16f3049d65aa42c76e5fb1bc5793626e6a6c4dd0"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-26-the-church-pole-en.mp3.b64.part3",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/9180cd4e5fc6b9aeb73f182cdb5a28bc0fefd91a"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-26-the-church-pole-en.mp3.b64.part2",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/ffc2e4fa9a89638a1db75503bcf34ca1bdb3c745"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-26-the-church-pole-en.mp3.b64.part1",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/e218bc27f98c9cd5190139e5715aaf677fa14e00"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast audio public/audio/podcast-2026-12-26-the-church-pole-en.mp3.b64.part0",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/6b65dac8820b9126f882c986c2ae1544eaf16283"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast player chunked audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/eebca82478730f236e63a48a9512747f62dea00b"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast Welsh audio part public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-cy.mp3.b64.part4",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/8056311995d0cf11520888e7dd779c59363c565b"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast Welsh audio part public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-cy.mp3.b64.part3",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/07b4453125cf93647cb1b1e656530746196c3445"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast Welsh audio part public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-cy.mp3.b64.part2",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/18e14ce053c01680957a8ea9a1231ff8898c1a7b"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast Welsh audio part public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-cy.mp3.b64.part1",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/9b82527e16d81f29a9c6c8e1901800e014aa3849"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast Welsh audio part public/audio/podcast-2026-12-27-the-plan-that-may-not-be-a-plan-cy.mp3.b64.part0",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/112ff9d78fe579925e8ef6f5d787dc1388612076"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast Welsh audio part public/audio/podcast-2026-12-26-the-church-pole-cy.mp3.b64.part5",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/ec94f77a0aec2c0e860601663afd776dc7b0aa72"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast Welsh audio part public/audio/podcast-2026-12-26-the-church-pole-cy.mp3.b64.part4",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/66293baede3fcf8bb0b7518449cb70e980bd1e6f"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Podcast Welsh audio part public/audio/podcast-2026-12-26-the-church-pole-cy.mp3.b64.part3",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/c1ee93440534e33385a78efa5d35a635cdb05ff4"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Blog farm card images: 94-painting pool in worker card/feeds, tools/blog_farm_images.js for apex router, prepared fix_links/build_slice/dashboard/FLYWHEEL",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/40a5be803f6b63744e52ebf412688ced7dee762b"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Podcast ep3 28 Dec Spanish audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/ba6e0a6cbcd9780434b476f4f1684db9623fabc1"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Podcast ep3 28 Dec Welsh audio Bangor Techiaith",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/1309db2653d5f107958e50e83d5fb9bef94bab55"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Podcast ep3 28 Dec The Empty Blanket Box post, index, English audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/5504f3a7deea2db8e130e7fe4fa62639c8b56ec8"
     }
    ]
   },
@@ -2407,6 +3438,13 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-hubspot/commit/777c05e177c23a5d3374ad8f680e234051dc7edc"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "HubSpot Task Control: 27 Dec census, overdue and draft-gate gauges, stale warnings \u2014 Muse agent",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hubspot/commit/f30017b042d32b3217ef233059d273da52f42a5c"
     }
    ]
   },
@@ -2480,6 +3518,12 @@
      "date": "2026-11-16",
      "title": "[1.4.1] - 2026-11-16",
      "body": "### Changed\n- Removed the duplicate 81-row priority table; the institution directory is now the single searchable, filterable and sortable list.\n- Shortened the index introduction and activity-journal link, and simplified the repeated indicator label.\n- Standardised the index date format and corrected the duplicated browser title.\n### Preserved\n- All 64 institutional assessment pages, all 17 correspondence-only entries, the four directory counters, filters, sorting and activity-journal links.\n- Assessment text, correspondence summaries, source references and the central catalogue data.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "[1.5.0] - 2026-12-27",
+     "body": "### Changed\n- Directory cards and counters regenerated from `data.json` instead of the stale October/November snapshot: Vale of Glamorgan (16 Dec, admitted EIR logging failure), House of Lords and Parliamentary Archives (5 Dec), National Archives (2 Dec) now show their December position. Counters counted from the data: 64 assessed, 17 not yet assessed, 246 new since assessment, 22 status changes.\n- Added a plain \"How current is this?\" line: data through 16 December 2026, reviewed 27 December 2026, 15 passed \"next\" dates flagged on their cards rather than rolled forward, later December correspondence not yet reconciled into every card (SWP IOPC submission 19 December 2026 noted as procedural only).\n- Footer version corrected to match VERSION; canonical and share-preview tags point at the main address; fallback mirror linked.\n### Added\n- `data/slice.json`: this webapp's federated slice of the central catalogue \u2014 full FA-0001\u2013FA-0064 payloads, the 81-institution directory, counts and sha256, so the union of webapp slices can rebuild these central records. The 17 not-yet-assessed institutions are listed as having no FA record yet. Rebuilt by `tools/build_slice.py` after `tools/sync_central.py`; the page caches the slice hash on the visitor's device.\n- `FLYWHEEL.md`, `llms.txt`, `sitemap.xml`.\n### Preserved\n- Every assessment page and its findings; indicator labels remain our reading, not formal findings.",
      "source": "changelog"
     }
    ]
@@ -2631,6 +3675,27 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-releases/commit/4b433c71c6076d0750c1f8451780c225b052ce31"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "Add webapp rerelease tracker (71 gauges/bars) to releases page",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-releases/commit/61fe8f0d0047a6955ec3f777f82961889469ed30"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Release Machine: 71-webapp re-release infographic dashboard, modal branches + releases per branch (bucklerfamily-estate#614) \u2014 Muse agent",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-releases/commit/6b0fef26cfcde4de42620fc36514c9fc2cb86469"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Release Machine: filterable totals, release lists, honest snapshot age, federated slice \u2014 Muse agent",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-releases/commit/ea4e9740917c24665aa0cd9fd73f4b3251032f59"
     }
    ]
   },
@@ -2741,6 +3806,12 @@
      "title": "v1.0.0 (2 Nov 2026)",
      "body": "First version as a standard webapp (43 of 59): graphs only, the shared header with the slot number, its own SQLite database,\nWebMCP and MCP tools, and the agent guest book in the footer. Replaces analytics.bucklerfamily.estate, which now forwards here.",
      "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "v1.1.0 (27 Dec 2026)",
+     "body": "Date picker at the top: Weekly (last 7 days), Monthly (last 30 days), Yearly (last 365 days) and Custom start/end.\nRange charts and allowance meters use /cloudflare/api/range (1-366 days, cached 15 min); ranges over 62 days bucket\nper month. The note under the picker states how many days Cloudflare analytics returned data for. Hourly, hosts,\ntop pages, status codes and countries stay latest 48 h / 24 h / yesterday and are labelled as such.",
+     "source": "changelog"
     }
    ]
   },
@@ -2814,6 +3885,48 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-spill/commit/853967e55457653b8280c417f89b0e1f64dea9e1"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Spill v1.2.2: collapse agent submission form at bottom, human dashboard first",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/1c70272db9971b4991401b0b36e7149019ec9865"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Spill v1.2.1 worker assets: remove intro, command/links/stats at bottom",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/9dcaa794ad57cae79d7770d4a7821a8ae8edca28"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Spill v1.2.1: remove intro paragraph, move command/agent links/intake stats to bottom (owner direction 23 Dec 2026)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/3f69472e108bbbcdebe08eda9e05e29fc3108273"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Add Spill lessons: standing-corrections graph, MCP tool spill_lessons, private mining script (not yet deployed)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/5a963e70c94145df98bf1332ac148c31e4068444"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Fix Spill human intake draft persistence (#18)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/f240b79eb0f59ba952229ddd12fd9743cbdcd82d"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Spill v1.3.0 restore stats dashboard gauges and bars, fix spill.js syntax error that stopped dashboard drawing",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/2937792146c980ec56fff56128331a990d45d1f1"
     }
    ]
   },
@@ -2847,6 +3960,18 @@
      "date": "2026-11-05",
      "title": "v1.2.0 (5 Nov 2026)",
      "body": "Per-day graphs end at yesterday (UTC). Today's partial day is left out of every per-day series (visits, page views, unique visitors, edge page views, requests) and of the 7-day totals, so no graph ends on an empty bar. Each per-day heading names its last day (for example \"to 4 Nov\"). The snapshot carries days_end. Rolling 24 h and 48 h graphs are unchanged.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "v1.3.0 (27 Dec 2026)",
+     "body": "Headline tiles first: human visits, all visits, page views, the not-human share\nand the date the figures run to, each opening a plain-English explanation.\nHeadline totals are reconciled against the snapshot's own 7-day tables before\nthey are shown; when they disagree (18 Dec 2026: totals 0, tables 660 visits)\nthe page says so plainly and uses the tables. The stale hard-coded \"45 of 59\"\nslot is gone; the shared registry owns numbering. Per-day graph date labels no\nlonger collide at the right-hand end. The last good figures are kept on the\nvisitor's device and shown while fresh figures load, or if the site cannot be\nreached. Canonical address is the apex; a GitHub Pages fallback mirror serves\nthe same page when bucklerfamily.estate is down. Federated catalogue slice\n(`slice.json`) and weekly flywheel (`FLYWHEEL.md`) added.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "v1.3.1 (28 Dec 2026)",
+     "body": "Shared header, footer and theme now load on the fallback mirror too: the\ncommon chrome scripts are addressed at the main site instead of relative to\nthe mirror, where they did not exist.",
      "source": "changelog"
     }
    ]
@@ -2893,6 +4018,12 @@
      "date": "2026-12-04",
      "title": "v0.2.3 (4 Dec 2026)",
      "body": "The page no longer writes its own name and position number into the shared header (`chubut-h3.js` used to put a fixed number there whenever the header did not already show Chubut H3). The shared header and menu are the only source of the number, so it is always right and changes in one place (bucklerfamily-estate#141). The Garden-strip rule is kept.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "v0.3.0 (27 Dec 2026)",
+     "body": "Map and controls only, as directed on 23 Dec \u2014 but the controls now work. Tapping a field opens its number, size (from its own outline) and H3 hexagon in a popup; since the purge removed the panel the click wrote into, taps had done nothing. One map with a Chubut coast / Llandough switch comparing the same 43 fields in both places (satellite first on the Chubut coast, street map first at Llandough). Number tiles (43 fields \u00b7 54.4 ha \u00b7 2.65 km centre to sea \u00b7 2 records) open an About box: what the map is, plainly what it is not (a coastal comparison, not a land claim and not the chosen Cedwyn Park site inland south of Puerto Madryn), and the two records it rests on (EV-0211, EV-0215) read from this webapp's own catalogue slice. Full-screen button, scale bar, wheel zoom only after clicking into the map. The outline and slice are cached on the visitor's device and used as a fallback, so the page still opens from the github.io mirror if the main address is down. Federated slice added: `tools/build_slice.py` builds `data/slice.json` (full held payload per record, fields held and missing named, outline hashed); `FLYWHEEL.md` is the update cycle; the 6-hourly sync workflow now rebuilds the slice too.",
      "source": "changelog"
     }
    ]
@@ -3089,6 +4220,41 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-documentary/commit/b85be625d3d6aa98c91bd0143125fcca87ef8a69"
+    },
+    {
+     "date": "2026-12-20",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-documentary/commit/ef87e593627f9fbb3126bc1bc9d6d8791970c6ac"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Documentary: remove slop furniture (scene-cuts cards, email signup, card size, page versions/glossary/small print, bottom share buttons); share row in player under Version",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-documentary/commit/947c1400be869f37b37189dd3ca4218d5b065c8d"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Player modal (owner 29 Dec): share row at bottom in place of Version line; Download loaded from start greyed disabled 'Download' only, enables after 4s playback",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-documentary/commit/8e221d4c0881cf67d2f938d73ec5816b6e0fe9b1"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Documentary: enforce version SOP on injected selector (Latest paid/free/Old/Oldest only, no future versions); remove bottom SHARE THIS PAGE block",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-documentary/commit/9c4a9bb1f2c3934541b9f84f3edb26832c3bc987"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Version SOP (owner 28 Dec): semantic versions count 0.0.1-0.0.9 then 0.1.0, never skipping; selector shows Latest paid / Latest free / Old / Oldest only, labels shift down on new release",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-documentary/commit/0c4d67d17c5175be37610dcbaf32a3268120faf5"
     }
    ]
   },
@@ -3117,6 +4283,18 @@
      "title": "[1.3.0] - 2026-11-07",
      "body": "### Added\n- New entry \"River Ely (Afon Llai)\" (/c/river-ely/, lexicon id `river-ely`): the forms Ely and Afon Llai from Captain W. H. Smyth, *Nautical Observations on the Port and Maritime Vicinity of Cardiff* (Cardiff, 1840), p.13 and footnote, checked on the page image of the digitised copy; Alan Thorne, *Place names of Penarth* (1997), p.4, as a secondary source. Records what is not checked: a parliamentary version of the 1840 words, and the scholarly view of the derivation. Closes unclehowell/cedwyn-nomenclature#16.\n### Validated\n- No existing concept, variant or page was changed; 26 \u2192 27 concepts. The new entry is found by the search box; the A\u2013Z list on the landing page is left unchanged while the page edit freeze is on.",
      "source": "changelog"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "[1.3.1] - 2026-12-25",
+     "body": "### Added\n- New wording \u201cGreat llouse Farm\u201d on the T\u0177 Mawr (Great House) page (/c/great-house-farm/): the OCR reading of \u201cGreat House Farm\u201d in the South Wales Daily News, 15 June 1916, p.6, \u201cA VICIOUS DOG\u201d, the \u00a35 claim at Penarth for two sheep of John Williams, Great House Farm, Llandough (incident 13 April 1916; CE-2026-0124; British Newspaper Archive search-result OCR, page image not seen). Marked as an OCR variant held as a search form in quarantine, not a separate place or a name shown to have been printed: \u201cllouse farm\u201d llandough (1916) finds the report, while the exact phrase \u201cgreat house farm\u201d cannot match it.\n- The T\u0177 Mawr (Great House) page now also lists the four search forms already in the lexicon and the home-page table since 1 November 2026 (\u201cST 167 733\u201d, \u201cST 168 733\u201d, \u201cST 1681 7331\u201d, \u201cCF64 2NN\u201d), so page and data agree.\n### Validated\n- Same concepts and pages (27 concepts; T\u0177 Mawr (Great House) 51 \u2192 52 wordings; usage 216 \u2192 217 rows). No existing wording, status or source was changed. The variant sits in date order (1916) and is picked up by search from public/lexicon.json, with no second search_forms entry.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "[1.3.2] - 2026-12-26",
+     "body": "### Added\n- Two OCR search-result variants from the 1916 strayed-ewes notice (South Wales Daily News, 23 September 1916, p. 2, art. 010; CE-2026-0437; British Newspaper Archive search-result OCR as served, page image not seen): \u201cGrest Mouse Farm\u201d on the T\u0177 Mawr (Great House) page (/c/great-house-farm/) and \u201cJohn Willings\u201d on The Williams\u2013Buckler family page (/c/williams-family/). The owner identified the notice as John Williams of Great House Farm, Llandough (26 December 2026); the archive OCR garbles both names, so each is held as an OCR search variant in quarantine, not a separate place or person and not a form shown to have been printed.\n### Validated\n- T\u0177 Mawr (Great House) 52 \u2192 53 wordings; The Williams\u2013Buckler family 7 \u2192 8 wordings. No existing wording, status or source was changed.",
+     "source": "changelog"
     }
    ]
   },
@@ -3132,6 +4310,18 @@
      "date": "2026-10-24",
      "title": "[0.1.0] - 2026-10-24",
      "body": "### Changed\n- Retire the separate records-subdomain workflow by redirecting requests to the research wiki's Sources and Archives page.\n- Preserve this branch as an auditable historical snapshot; no source register content is deleted from Git.\n### Reviewed\n- Verified that the visible register labels original instruments, search leads and unresolved verification questions separately.\n- Consolidation should be considered complete only once the research page visibly contains the useful register material; the redirect is a routing change, not proof that every row has been migrated.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "[0.2.1] - 2026-12-28",
+     "body": "### Fixed\n- Owner report 28 Dec 2026: page looped to itself. The site build injects a redirect-to-Records snippet into any page whose title/h1 declares the placeholder wording; that second timer beat this page's own. Title no longer declares it, so the only countdown is this page's, to the catalogue search field page https://bucklerfamily.estate/catalogue/ \u2014 the header magnifier destination.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "[0.2.0] - 2026-12-28",
+     "body": "### Changed\n- Owner direction 28 Dec 2026: /records/ is a coming-soon page \u2014 loading bar counting down 3 seconds, then redirect to the catalogue search https://bucklerfamily.estate/catalogue/ , with a manual link. Nothing else on the page. Supersedes the queued 27 Dec dashboard register.",
      "source": "changelog"
     }
    ]
@@ -3253,6 +4443,20 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-cyberspace/commit/9f13f9f6ac18c5d46d248fa818255041b104a04e"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Arcade: daily personality quiz game, horizontal carousel selector above cabinet \u2014 Muse agent",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-cyberspace/commit/c0d10b908faa437aad06fcfc62ea30365f22fb0d"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Digital Estate 1.1.0: best scores, game deep links, naming and as-of \u2014 Muse agent",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-cyberspace/commit/1f42656e93cedbb58e093cc1664d4201b6257c36"
     }
    ]
   },
@@ -3345,6 +4549,12 @@
      "title": "[0.1.0] - 2026-10-24",
      "body": "### Fixed\n- Add a visible, accessible stale-data warning when the embedded calendar forecast is more than 36 hours old.\n- Update both the published static HTML and the source template so a future forecast rebuild preserves the warning.\n### Validated\n- Current embedded forecast and `forecast.json` are dated 22 October 2026 16:21 BST (51 threads / 479 events); as of 24 October, they are stale. The page now tells readers to rebuild from current request data before relying on due dates.\n- No deadline dates were manually changed or represented as recalculated. The rebuild script consumes the hand-checked seed, policy table, queue and optional Gmail verification.",
      "source": "changelog"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "[0.2.0] - 2026-12-28",
+     "body": "### Added\n- Classified case-email index: 2,164 entries (1,069 public-safe, 1,095 metadata-only), 1877 library email EV-1816 first, each entry linked to its catalogue record, search and classification filter, modal detail, device cache. No private text, personal data, subjects, sender names or CRM identifiers published; embedded CRM task identifiers stripped.",
+     "source": "changelog"
     }
    ]
   },
@@ -3360,6 +4570,18 @@
      "date": "2026-11-28",
      "title": "1.1.0 \u2014 2026-11-28",
      "body": "### Added\n- Responsive Preservation Register webapp UI on the existing /preservation/ route.\n- Slot selector showing the registered 56 of 59 position from the central navigation registry.\n- App-owned public/_db/view.json read-model and Worker API endpoints for register data, linked emails and health.\n- Central email catalogue refresh script and daily GitHub Actions cache-refresh workflow.\n- Custodian detail modal with public-safe email transcript loading, catalogue URLs and reply/fee chronology.\n- Filters for custodian type, request status, reply outcome and first-request date range; search and sorting.\n### Changed\n- Split the manual register source (public/register.json) from the derived app cache. Refreshes cannot alter hand-maintained status/reply data.\n- First-request dates reconciled for Cadw, Loosemores, HM Land Registry, South Wales Police, Wales Office and Heneb.\n- Added a distinct 7 June BP corporate / BP Properties entry, separate from the BP plc archive and BP Legal.\n- Worker 1.1.0 serves the app-owned database API and on-demand public-safe central email records, with edge-cache and stale fallback.\n### Safety and integrity\n- The refresh imports only central email records linked by this register, not the full catalogue.\n- Restricted originals, headers-only transcripts and attachments are not exposed.\n- Failed upstream refreshes preserve the prior database snapshot.\n- No email was sent and no Gmail/HubSpot data was changed by this release.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "1.3.0 \u2014 2026-12-18",
+     "body": "- Dashboard shows all preservation response categories reconciling to 54 custodians: Accepted \u2014 named hold 0; Note-only/general assurance 3 (NLW 1974 HTV clips case-file note only, Glamorgan designation, ADS general position \u2014 none accepted); Refused/will not confirm 9; Not held/destroyed 12; Answered, no hold stated 7; Fee quoted 1 (ITV, no agreement); No reply 12; Draft only 10. As-of date visible.\n- Mobile portrait: gauges fill the full viewport height, not crammed in the top half.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "1.4.0 \u2014 2026-12-27",
+     "body": "- Partial holds (2) shown as their own headline and category instead of hidden inside other categories: Vale of Glamorgan Council (previous/historic requests only, 16 Dec 2026; wider scope/named officer unconfirmed) and Government Legal Department (Mountjoy BV21111179/1,/2 preserved for the time being; retention after correspondence unconfirmed). Full holds remain 0; headline renamed \"Full holds\" so 0 is not read as \"nothing preserved at all\".\n- Custodians badge renamed \"Custodians listed\" and now states the 54 list is known incomplete: identification-only candidates have not been asked and have not agreed, so are not counted.\n- Categories reconcile to 54: Full 0, Partial 2, Note-only 3, Refused 9, Not held/destroyed 11, Answered 7, Fee quoted 1, No reply 11, Draft only 10. As of 27 Dec 2026.",
      "source": "changelog"
     }
    ]
@@ -3427,6 +4649,13 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/coming-soon-57/commit/4b3fbf7540d2c043f3596e286fa045ae3a55a8ff"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Language Forensics v1.2.0 + federated slice/mirror \u2014 Muse",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/coming-soon-57/commit/7e36d154e8a169e9212ab1b9536207b7d7c2f698"
     }
    ]
   },
@@ -3904,6 +5133,90 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-hive/commit/3b8528b04cceb0cb48abf7a8c75c490c4b3b0d87"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "Add swarm entry, tests, packaging and CI workflow; update package-worker.mjs for the swarm entry",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/e704a49b1b5dacae68818b7ccd1f4984b1fef455"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "Add swarm layer: worker/swarm.js (register, heartbeat, message, task_* tools; WATCH KV store; GitHub issue bridge)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/07e0c3026c1e72be59928f4020ee1c1c469139f5"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "Add docs/SWARM.md: swarm tools, store, escalation, GitHub bridge and Cloudflare deploy steps",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/fdeaab46f67a56272586d1f428c22453ee35fb1b"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "hive: add metadata-only baton for idle skip handoff",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/efe9d1a8755a46dca3599691076e55cfc55ac1e7"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "hive: record idle skip and Tab queue handoff",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/7d68f04b5b16aef0c95cdf63807a70bebf234099"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "Graft estate-only CORS and strict JSON 400 from #80 onto merged Watch auth",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/52c1eb281c619e7dd0956d6686d75463eb498834"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "Align overlapping Watch files with merged #77/#79; CORS graft follows on main",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/ab6b13842c10bb4fa5a276c352e17a97d3247f97"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "hive chat: address review findings on baton, HubSpot, limits and packaging",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/6dbe433e7da76098f62db142981458922dad57f7"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "Harden Watch MCP auth, baton integrity, and candle-auction protocol",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/6fc3a37dd30c99400bcc4a861f2699a899eac10d"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "Harden Watch MCP authentication, baton state and /agents.md parity",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/b5d054068383a756e25a33292a98b7a60513e1e5"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "hive chat: session-log compaction, draft-review baton, and clearer limits",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/a5b3e944b8b5a042dcc636ab6192e93c6dd3293c"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "Harden candle-auction protocol and add read-only verification",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-hive/commit/e74df76a1f6e89ceba66299ea5271dc478914d91"
     }
    ]
   },
@@ -3984,6 +5297,174 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-theories/commit/c6324694d40857028cc4d71a964d325b495de148"
+    },
+    {
+     "date": "2026-12-19",
+     "title": "Theories v0.3.0: dashboard landing, gauges and bars, full text in modals (#13)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/e0cf8377917449e12163289941d154e2e20fc60f"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "Add TH-08 to the Theories page (cards, dashboard, changelog, guest book) \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/ec1858a42c1cb2c1657447a74644eb17b6576e7e"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "Update theories_sync.py: support London Gazette evidence links \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/41b352197adedd37855e08907a10691fe7ad172a"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "Restore CHANGELOG.md with v0.4.0 entry \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/20360cd7c64e5940b7a650d988d72e4ecc2df479"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "Restore data/theories.json with TH-08 \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/5b2705ddbd6190159997ec6a60e6186a4dad26ae"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "Restore tools/theories.src.json with TH-08 source \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/af771596499d3276a1fabe1c1b5d1b3e2d9b7d1b"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "Write TH-08 source, data and changelog (correcting earlier placeholder) \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/00664794dfde6fe78c66a8cc1f4bfe9776ee1fe7"
+    },
+    {
+     "date": "2026-12-24",
+     "title": "Add TH-08: 1931 mineral lease party order (Mountjoy lessee, Rhymney Iron grantor) \u2014 Pally",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/04055664598d5b425ccf830fc1a96dbc06cd219a"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Add the Theory Rankings page: active working theories ranked top to bottom with a 0-10 star rating, sort filter and modal details (Pally)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/2e1728d45b9e2c017a18da678db26935b9ab0d9c"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "APP-README v0.5.0: archived status documented",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/c814f9fbf72f0902630121422787ba88d2289631"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "CHANGELOG v0.5.0",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/a16315e00e55cb99d396d9d037c343bea81336b8"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Theories v0.5.0: sync carries archived status, reason and counts; fix card id",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/de01c939794aa4b815bec6de4683135d2ab2cdf7"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Theories v0.5.0: styles for archived status and archive reason",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/2f6cbe79b5de20e33c4e807dfc96e07a2c503849"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Theories v0.5.0: archived count, gauge and filter in the dashboard script",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/592835d2a5a415e73c77389188eeb6c8f0e2d082"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "data/theories.json: v0.5.0 statuses \u2014 5 open, 3 archived",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/ce25e39b08206e2dcfaf8d474f77c19e53c214e3"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Theories v0.5.0: render archived theories with reasons, 5 open / 3 archived",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/14c403a1562ad0d6456821f8e06cedefaaa4a292"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Theories v0.5.0: archive TH-06, TH-02 and TH-01 with reasons; keep TH-04, TH-05, TH-03, TH-07, TH-08 open",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/4759d2b25371d5e682434fbb97dd1dd6ff2464af"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Theories v0.5.0: housekeeping review TH-01 to TH-08 \u2014 archive defeated theories, keep history",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/6cfea96d598d4229372d8b87d973a9a71a982427"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "Add grievances report 2025/26 board v0.1.0",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/5aa281fa3d1456730dd679022e14faa4878b1a2f"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "Add 1988 demolition authority board v0.1.0",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/09e58f156b740024d0d8cc8166079fea8761b442"
+    },
+    {
+     "date": "2026-12-26",
+     "title": "Missing Instruments Board v0.1.0: eight GAP postings, 183/295 reconcile",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/71c1175ac09ac63ee187139f8e9327ce4f6ad7f2"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Theories 0.5.0: dashboard gauges/bars with modals, synced data \u2014 Muse agent",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/d3e767f3d0fa4da9896fb35f52b1c1bba2e40fec"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Grievances dashboard v0.1: gauges/bars/modal, all institutions (28 Dec 2026)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/4297fe9d0abaf26a8e53503aa633fb9eabb53e5d"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Theories v0.5.1: intro behind top-right info icon (owner order 28 Dec, #16)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-theories/commit/81c115ab61dc6d70f1f45a45becd2a2ef8b12102"
     }
    ]
   },
@@ -4160,6 +5641,13 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-garden-store/commit/c1aa20fdf7cfd50ff3538cd6ffd340e77f5bf65e"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "Add Plant stories RSS feed (21 posts, updated 18 Dec 2026)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-garden-store/commit/bb4a43cc6bd1708ff9f605bd118422dc093aeeb3"
     }
    ]
   },
@@ -4236,6 +5724,13 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-gifts/commit/97472a18ea159f47268a54114ea8d32f1335b3ad"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Gifts 0.1.0: reviewed 2026-12-27, dashboard search, federated slice manifest, client cache, standalone fallback",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-gifts/commit/905cdb40490b34f1dd97bbf396c6bf78cb8890be"
     }
    ]
   },
@@ -4449,6 +5944,20 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-erp/commit/fe469fd4d5b067ea764cf2a2b3c9a322514b5e22"
+    },
+    {
+     "date": "2026-12-20",
+     "title": "Update trailing agent sign-off to agent name alone (closes #5)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-erp/commit/48f76a085b707f9bfd7a0f564f2574a7cb22bfbc"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "ERP 0.2.0: freshness banner, gauge tiles and modals, December moves and next clocks, federated slice manifest, registry total unresolved",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-erp/commit/b2134edf5b0036d2598424fbee8c6f68fad9113a"
     }
    ]
   },
@@ -4470,6 +5979,12 @@
      "date": "2026-11-07",
      "title": "v0.1.0 (7 Nov 2026)",
      "body": "First version: 35 dated entries across five strands (14 new records found on the build date: Lavernock battery and Volunteer\nArtillery 1897, War Office and Admiralty facilities for Marconi, Professor Slaby at the trials, TNA War Office catalogue entries),\nwith record / testimony / hypothesis labels, what cuts against each, and the free request that would settle it. Strand and label\nfilters. Preview Worker. Navigator registration waits on PR #458.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "v0.3.0 (27 Dec 2026)",
+     "body": "Dashboard tiles counted from the data itself (entries, record/testimony/hypothesis, how many carry a catalogue record, years covered; tapping a label tile filters). True chronological order: entries sort by first year named, so MIL-036 to MIL-040 no longer sit after 2026. As-of date and version shown on the page (closes the no-dates finding, issue #4). Source URLs shown in full and clickable. Entries with no catalogue record say so plainly (29 of 40). Page version, data version and VERSION agree at 0.3.0 (page previously said 0.1.0). Canonical address set to https://bucklerfamily.estate/military/ and noindex removed. Client-side cache: last good data copy renders if the live data cannot load. github.io mirror workflow added (pages.yml) and mirror linked on the page; mirror needs one-time Pages setup and is not live until checked rendered. README no longer states a webapp total (59 vs 71 unresolved, issue #5). No entry text changed.",
      "source": "changelog"
     }
    ]
@@ -4507,6 +6022,18 @@
     },
     {
      "date": "2026-12-18",
+     "title": "2.1.0 \u2014 18 Dec 2026",
+     "body": "- Stripped UI slop (owner instruction 18 Dec 2026): grid only, settings gear opens modal with period/sort/filter, Apply applies and closes. Changelog modal unchanged. \u2014 Muse",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "2.0.0 \u2014 18 Dec 2026",
+     "body": "- Rebuilt as dashboard for all 71 webapps (owner instruction 18 Dec 2026): number/name cards, day/week/month/all analytics of logged changes, most/least tweaks ranking with bars and badges, search, and a modal per webapp with its changelog in chronological order, entries collapsed by default. Data: public/dashboard.json (573 entries) generated from the live 71-slot registry and per-repo CHANGELOG.md files, commits where a repo has no changelog. One runtime request (dashboard.json). \u2014 Muse",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-18",
      "title": "2.0.0 \u2014 dashboard for all 71 webapps",
      "body": "- Rebuilt as dashboard: 71 webapps by number/name, day/week/month analytics, most/least tweaks ranking, modal changelog per webapp (collapsed entries).",
      "source": "changelog"
@@ -4525,6 +6052,18 @@
      "date": "2026-11-28",
      "title": "1.1.0 \u2014 2026-11-28",
      "body": "### Added\n- Responsive Preservation Register webapp UI on the existing /preservation/ route.\n- Slot selector showing the registered 56 of 59 position from the central navigation registry.\n- App-owned public/_db/view.json read-model and Worker API endpoints for register data, linked emails and health.\n- Central email catalogue refresh script and daily GitHub Actions cache-refresh workflow.\n- Custodian detail modal with public-safe email transcript loading, catalogue URLs and reply/fee chronology.\n- Filters for custodian type, request status, reply outcome and first-request date range; search and sorting.\n### Changed\n- Split the manual register source (public/register.json) from the derived app cache. Refreshes cannot alter hand-maintained status/reply data.\n- First-request dates reconciled for Cadw, Loosemores, HM Land Registry, South Wales Police, Wales Office and Heneb.\n- Added a distinct 7 June BP corporate / BP Properties entry, separate from the BP plc archive and BP Legal.\n- Worker 1.1.0 serves the app-owned database API and on-demand public-safe central email records, with edge-cache and stale fallback.\n### Safety and integrity\n- The refresh imports only central email records linked by this register, not the full catalogue.\n- Restricted originals, headers-only transcripts and attachments are not exposed.\n- Failed upstream refreshes preserve the prior database snapshot.\n- No email was sent and no Gmail/HubSpot data was changed by this release.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "1.3.0 \u2014 2026-12-18",
+     "body": "- Dashboard shows all preservation response categories reconciling to 54 custodians: Accepted \u2014 named hold 0; Note-only/general assurance 3 (NLW 1974 HTV clips case-file note only, Glamorgan designation, ADS general position \u2014 none accepted); Refused/will not confirm 9; Not held/destroyed 12; Answered, no hold stated 7; Fee quoted 1 (ITV, no agreement); No reply 12; Draft only 10. As-of date visible.\n- Mobile portrait: gauges fill the full viewport height, not crammed in the top half.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "1.4.0 \u2014 2026-12-27",
+     "body": "- Partial holds (2) shown as their own headline and category instead of hidden inside other categories: Vale of Glamorgan Council (previous/historic requests only, 16 Dec 2026; wider scope/named officer unconfirmed) and Government Legal Department (Mountjoy BV21111179/1,/2 preserved for the time being; retention after correspondence unconfirmed). Full holds remain 0; headline renamed \"Full holds\" so 0 is not read as \"nothing preserved at all\".\n- Custodians badge renamed \"Custodians listed\" and now states the 54 list is known incomplete: identification-only candidates have not been asked and have not agreed, so are not counted.\n- Categories reconcile to 54: Full 0, Partial 2, Note-only 3, Refused 9, Not held/destroyed 11, Answered 7, Fee quoted 1, No reply 11, Draft only 10. As of 27 Dec 2026.",
      "source": "changelog"
     }
    ]
