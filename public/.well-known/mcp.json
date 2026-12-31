@@ -109,13 +109,6 @@
    "description": "Append a row to the page-bottom change log and CHANGELOG.md before finishing any edit. Preserve all earlier rows.",
    "inputSchema": {
     "type": "object",
-    "required": [
-     "timestamp_tz",
-     "agent",
-     "change",
-     "reason_source",
-     "verification"
-    ],
     "properties": {
      "timestamp_tz": {
       "type": "string"
@@ -132,7 +125,14 @@
      "verification": {
       "type": "string"
      }
-    }
+    },
+    "required": [
+     "timestamp_tz",
+     "agent",
+     "change",
+     "reason_source",
+     "verification"
+    ]
    },
    "readOnly": false
   },
