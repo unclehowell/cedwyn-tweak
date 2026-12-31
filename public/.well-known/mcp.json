@@ -1,7 +1,7 @@
 {
  "name": "cedwyn-tweak",
  "title": "Tweak \u2014 webapp attention dashboard",
- "version": "2.2.0",
+ "version": "2.2.1",
  "description": "Machine-facing agent layer for Tweak, webapp 70 of 71. Dashboard of logged changes across all 71 webapps. Nothing here is rendered on the human page.",
  "instructions": "agent-instructions.md",
  "guide": "guide.html",
@@ -109,6 +109,13 @@
    "description": "Append a row to the page-bottom change log and CHANGELOG.md before finishing any edit. Preserve all earlier rows.",
    "inputSchema": {
     "type": "object",
+    "required": [
+     "timestamp_tz",
+     "agent",
+     "change",
+     "reason_source",
+     "verification"
+    ],
     "properties": {
      "timestamp_tz": {
       "type": "string"
@@ -125,14 +132,7 @@
      "verification": {
       "type": "string"
      }
-    },
-    "required": [
-     "timestamp_tz",
-     "agent",
-     "change",
-     "reason_source",
-     "verification"
-    ]
+    }
    },
    "readOnly": false
   },
