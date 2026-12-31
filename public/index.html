@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="2.2.0">
+<meta name="app-version" content="2.2.1">
 <title>Tweak</title>
 <meta name="description" content="Dashboard for all 71 Cedwyn webapps: logged changes by day, week and month, most and least tweaked, with each webapp's changelog.">
 <link rel="canonical" href="https://bucklerfamily.estate/tweak/">
@@ -76,6 +76,7 @@ footer details{border-top:1px solid var(--line);padding-top:10px}
 <noscript><p>Tweak is the attention dashboard for all 71 webapps on this site: which have been changed most and which have been left alone longest, by day, week, month or all time, with each webapp's changelog. The cards need JavaScript; the underlying data is in <a href="dashboard.json">dashboard.json</a> and the open defects register in <a href="tweaks.json">tweaks.json</a>.</p></noscript>
 </main>
 <footer><details><summary>Change log</summary>
+<p>2.2.1 — 31 Dec 2026: stale webapp slugs for slots 19 and 30 fixed to the live registry paths; builder keeps the repo link when a slug moves.</p>
 <p>2.2.0 — 29 Dec 2026: info icon top right explaining what Tweak is; data refreshed; agent manifest and maintenance guide added; last good data kept on the device if a refresh fails.</p>
 <p>2.1.0 — 18 Dec 2026: grid only, settings gear modal, Apply closes.</p>
 <p>2.0.0 — 18 Dec 2026: dashboard for all 71 webapps, day/week/month counts, changelog modal.</p>
@@ -97,7 +98,7 @@ footer details{border-top:1px solid var(--line);padding-top:10px}
     </ul>
     <p id="info-data">Counts come from each webapp's own changelog, or its recent commits where it has no changelog. Loading the data date…</p>
     <p>A low count is not proof a webapp is broken, and a high count is not proof it is finished. It only shows where the work has been going. The open front-end defects register is kept as <a href="tweaks.json">tweaks.json</a>.</p>
-    <p><a href="guide.html">How Tweak is updated and maintained</a> · Version 2.2.0</p>
+    <p><a href="guide.html">How Tweak is updated and maintained</a> · Version 2.2.1</p>
   </div>
 </dialog>
 <dialog id="settings" aria-label="Settings">
