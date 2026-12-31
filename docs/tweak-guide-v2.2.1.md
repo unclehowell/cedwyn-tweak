@@ -1,6 +1,6 @@
 # Tweak — guide for people and agents
 
-Version 2.2.0 · 29 December 2026 · Webapp 70 of 71
+Version 2.2.1 · 31 December 2026 · Webapp 70 of 71
 
 ## What Tweak is
 

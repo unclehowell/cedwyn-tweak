@@ -9,7 +9,7 @@ sort and filter.
 - `public/index.html` — the dashboard (grid only, detail in boxes).
 - `public/dashboard.json` — gathered registry and changelog entries,
   with the date gathered. Regenerate with `tools/build_dashboard.py`.
-- `public/guide.html` and `docs/tweak-guide-v2.2.0.md` — how Tweak is
+- `public/guide.html` and `docs/tweak-guide-v2.2.1.md` — how Tweak is
   updated and maintained, including the weekly flywheel. The guide
   also belongs on the Docs/Library shelf as a versioned PDF.
 - `public/.well-known/mcp.json`, `public/agent-instructions.md`,

@@ -52,11 +52,20 @@ def main():
     try:
         prev=json.load(open(os.path.join(os.path.dirname(__file__),'..','public','dashboard.json')))
         prev_by_slot={a['slot']:a.get('entries',[]) for a in prev['apps']}
+        prev_repo={a['id']:a.get('repo') for a in prev['apps'] if a.get('repo')}
     except Exception:
-        prev_by_slot={}
+        prev_by_slot={}; prev_repo={}
     extra={'/fb2/':'unclehowell/cedwyn-fb','/emails/':'unclehowell/cedwyn-emails','/preservation-reply/':'unclehowell/cedwyn-preservation'}
     def work(a):
-        repo=bypath.get(a['path']) or extra.get(a['path']); entries=[]
+        # Registry slugs can move; resolve the repo by path, by any
+        # registry route, or by the repo kept against the same id.
+        repo=bypath.get(a['path']) or extra.get(a['path'])
+        if not repo:
+            for route in a.get('routes') or []:
+                repo=bypath.get(route) or extra.get(route)
+                if repo: break
+        if not repo: repo=prev_repo.get(a['id'])
+        entries=[]
         if repo:
             try: entries=parse(get(f'https://raw.githubusercontent.com/{repo}/main/CHANGELOG.md'))
             except Exception: pass

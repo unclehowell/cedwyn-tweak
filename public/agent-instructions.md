@@ -3,7 +3,7 @@
 Tweak is webapp 70 of 71: the attention dashboard for all 71
 bucklerfamily.estate webapps. Cards show logged changes per webapp
 by day, week, month or all time; tapping a card opens its changelog.
-Full guide: docs/tweak-guide-v2.2.0.md in this repository, also
+Full guide: docs/tweak-guide-v2.2.1.md in this repository, also
 served as guide.html beside this file.
 
 Rules that bind every agent working here:
