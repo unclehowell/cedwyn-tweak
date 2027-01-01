@@ -22,4 +22,17 @@ Design is locked: card grid, i and gear top right, no landing text
 wall. Merged is not live; verify the deployed page rendered, and the
 GitHub Pages mirror, before calling a change done.
 
+## Change SOP (owner/Muse, 1 Jan 2027)
+
+- Changes go through a pull request. Update a pending PR; never open a
+  parallel PR or a parallel preview.
+- Keep `CHANGELOG.md`, `README.md` and `agent.md` in the same PR.
+- Present a Cloudflare preview to the owner before deploy. A local render
+  is not that preview.
+- Merge first, then release with the semver bump (+0.0.1) already staged
+  in the PR. Do not bump again unless the scope changes.
+- Auto-merge only after 4 hours with no activity; any activity resets the
+  timer.
+- State the rollback in the PR.
+
 — Muse
