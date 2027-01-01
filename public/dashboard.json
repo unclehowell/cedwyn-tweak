@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T02:41:45Z",
+ "generated_at": "2027-01-01T04:45:58Z",
  "total": 71,
  "source": "Live /webapps/index.json registry (71 slots); per-repo CHANGELOG.md, commits where no changelog",
  "apps": [
@@ -630,6 +630,13 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-csscpsg/commit/0f6dd079d00eae5f8b0f339eba9fd790f3c54190"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Grammar House: dartboard landing, gauges and bars only, text in modals",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-csscpsg/commit/79a40701e0cb5c7997ccedd47ba261db35602fb9"
     }
    ]
   },
@@ -717,6 +724,13 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-courtdrills/commit/bf0e5395a31759a119567780f0309160162f90f9"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-courtdrills/commit/781b587bf0a042c2540fe46c5dd12320598e22b2"
     }
    ]
   },
@@ -1020,6 +1034,12 @@
      "title": "[0.1.0] - 2026-10-24",
      "body": "### Fixed\n- Replace the retired primary-record register link with the relevant Sources and Archives section of the research wiki.\n- Label the 1881 farm-name identification as a working inference pending census folio and enumeration-district verification.\n### Reviewed\n- Mobile table overflow and responsive page spacing retained; no change to substantive case conclusions.",
      "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "[0.2.0] - 2026-12-29",
+     "body": "### Changed\n- Landing page rebuilt as a dashboard: gauges and bar graphs only on load,\n  all data and text in a modal when a gauge or bar is selected. Design\n  locked in .well-known/mcp.json.\n- Register brought up to date to 27 December 2026; catalogue slice,\n  client cache and fallback mirror added.",
+     "source": "changelog"
     }
    ]
   },
@@ -1027,7 +1047,7 @@
    "slot": 19,
    "id": "research",
    "title": "Research Library",
-   "path": "/research/",
+   "path": "/research/parcel-chain/",
    "group": "research",
    "repo": "unclehowell/cedwyn-research",
    "entries": [
@@ -1268,6 +1288,20 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-research/commit/76f3682e55dc6cd19ca7dbefd447e4acfc6f34b5"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-research/commit/b13102ce55cfca7959af261189f4c6e85abf503c"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-research/commit/b269a02d82db89fedcd28cce62a047dfc3e59c7c"
     }
    ]
   },
@@ -1538,6 +1572,20 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-app/commit/2dd78ea103c63cb314b4d2705100773e3ec5927b"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Case Office v2.0.1: glossy ring presentation on proof stats (dashboard standard) \u2014 Muse agent",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-app/commit/ec5d21f9ca416623ea5f1efd8a1e400a7486a1d9"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Case Office v2.0.0: standard Garden City banner + bold app-store showcase \u2014 Muse agent",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-app/commit/f19b7ca4b712060f7bc6df098fbc5a39bb1718eb"
     }
    ]
   },
@@ -1804,6 +1852,18 @@
      "title": "[1.2.0] - 2026-12-26",
      "body": "### Totals reconciled\n- Email domains for registered bodies are aliased to those bodies; unregistered names/domains are an explicit remainder, not separate institutions. Duplicate Modern Records Centre entry merged.\n- Header states evidence date and that status is projected to today from that evidence. Sent/received show unique messages, institution attributions and remainder. Every dropdown group is labelled on the board sector.",
      "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "[1.2.1] - 2026-12-29",
+     "body": "### Fixed\n- Replace the misleading \u201cAnswered\u201d status with \u201cReply received \u00b7 not assessed\u201d. A later non-automatic reply is a correspondence event, not proof that every question was answered or that disclosure was complete.\n- Use a neutral status colour for replies pending question-level verification.\n- Distinguish the catalogue last-updated date, latest email date, generated snapshot date and visitor's projected status date.\n- Add a prominent explanation that this public metadata board is not a question-by-question adjudication or a live inbox.\n- State the monthly MP digest limit and the need to verify statutory regimes, receipt dates and valid extensions before acting on clocks.\n### Safeguards\n- Preserve the dated public metadata-only catalogue source. No private email bodies, private addresses or attachment contents are added.\n- Silence, an incomplete reply or a not-held response is not represented as an admission or finding of wrongdoing.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "[1.2.2] - 2026-12-30",
+     "body": "### Fixed\n- Replace the release guard's hard-coded append-file row counts with schema, field-shape, unique-ID and monotonically increasing evidence-ID checks.\n- Retry transient catalogue download failures and print the verified row count and ID range for each append file.\n- Run validation/build checks on pull requests without creating a release from a pull-request event.\n### Safeguards\n- Keep the catalogue metadata-only; no email bodies, private addresses or attachment contents are added.\n- Preserve fail-closed behaviour if catalogue data cannot be retrieved or validated.",
+     "source": "changelog"
     }
    ]
   },
@@ -1980,7 +2040,7 @@
    "slot": 30,
    "id": "wales",
    "title": "Virtual Tour \u00b7 Wales",
-   "path": "/wales/",
+   "path": "/wales-3d/",
    "group": "interactive",
    "repo": "unclehowell/cedwyn-wales-3d",
    "entries": [
@@ -2412,8 +2472,62 @@
     },
     {
      "date": "2026-12-29",
+     "title": "0.70.0 \u2014 29 Dec 2026",
+     "body": "- Thick Ely U-bend tube skewer (48 m radius open cylinder + rim) through the peak/island of the bend, river around it, with farmhouse centre axis, barn-west and church skewers through the stack.\n- Alignment re-solved per map from held anchors (farmhouse + barn range/church/Ely/junction where drawn); residuals exposed on the page and in the map-details modal. Barn-west pin not held on map photographs: west skewer visual only, excluded from solve, not guessed.\n- Selecting a map year for opacity pops a map-details modal (label, level, solved width/rotation, anchors, residuals, catalogue link) that disappears with the opacity slider. No view reset.\n- Parcel books: 38 numbered parcels, four ledgers each (lordship, freehold, tenant/virtual freeholder, occupancy), grey unproved / amber suspected / green confirmed. Select parcel marker/polygon -> book; select line item -> catalogue record modal. Seeded from held elimination register only, GAP/grey explicit, dual-db status explicit, no holders invented.\n- 2022 LiDAR replaced: actual 1 m DSM hillshade mosaic (2000x2000, 1 px = 1 m, E315800-317800/N172300-174300) from DataMapWales Welsh Government LiDAR 2020-2023, tile ST1673 flown 1 Apr 2022, OGL v3.0. Finest available at house point is 1 m (no 0.25/0.5 m tile covers it). Drive holds no higher-resolution map image by name.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "0.69.0 \u2014 29 Dec 2026",
+     "body": "- Grey rectangular sheet in Interactive identified as the 14 km green-base plane showing beyond the aerial terrain (with per-level terrain slabs contributing); base group and slabs now hidden in Interactive, aerial landmark terrain is the ground.\n- Original maps, solid white paper, no tint: graduated opacity strengthened, top 2022 0.08 most transparent to bottom 1824 0.96 near-solid, bottom-first draw order, near-solid layers write depth.\n- Default layer spacing 36 -> 70, visibly exploded sandwich; spacing sliders range 0-240 (was 0-90).\n- Four skewers thick and distinct through the stack: farmhouse red, barn west green, church purple, Ely bend blue, each with a ground ring.\n- Numbered flags larger flat planes (72x45 m) on thicker poles, total height still 6.6 m under farmhouse top, on the ground.\n- Kept: 256 stops, no view reset on year select, year rail.\n- WebMCP joint receptionists: .well-known/mcp.json + agent-instructions.md, payload identical both origins except routing, humans apex / agents prefer github.io, failover once both ways.\n- README/FLYWHEEL updated; release notes in RELEASE-NOTES.md.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "0.68.0 \u2014 29 Dec 2026",
+     "body": "- Reading list now lists all 256 stops, same count as playback, page and slice (was 237 base-timeline events).\n- Stack draw order reversed: 2022 top (opacity 0.15, most transparent) now draws last over 1824 bottom (0.95, least transparent); graduated opacity no longer renders reversed.\n- No grey/green overlay sheet in Interactive: green base and per-level terrain slabs off there, original map paper solid, landmark terrain visible around stack.\n- Year rail re-arms on any touch/move/wheel in Interactive; selecting a year does not reset the view.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "0.67.0 \u2014 29 December 2026",
+     "body": "- Maps as originally (owner 29 Dec 12:09): no tint, no white-to-\n  translucent wireframe treatment; original photograph colours and\n  white paper intact, only layer opacity applies.\n- Selecting a map year (or opening its opacity) never resets the\n  view/camera.\n- Anchor skewers visible through the whole stack: farmhouse, barn\n  buildings west of the farmhouse, church, and the Ely river bend.\n- Interactive opacity graduated by default: top map most transparent\n  (0.15) to bottom least transparent (0.95), so looking down the\n  stack appears to align. Default layer spacing 36 (exploded\n  sandwich from the side); spacing slider unchanged.\n- Kept: 256 count, dedupe guard, flags, 1667 wording, subtitles,\n  landmark terrain, no white sheet.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "0.66.0 \u2014 29 December 2026",
+     "body": "- One true stop count: 256 everywhere. Three non-event stops\n  (1905 Cardiff Corporation note, 1990 probate-date disagreement,\n  2011 Mountjoy Cwmbargoed disclaimer) were slipping past the\n  fine-comb drop filter because it matched summaries, not titles;\n  dropped by id. Exact-duplicate guard added (same date + same line\n  renders once). Elias May 4 Sep 1877 appears once.\n- Farmhouse skewer always visible in playback and Interactive\n  (was hidden until a preset was chosen): thicker bright-red pole\n  through the farmhouse on every map plus a ground ring at its foot.\n- Boundary flags visible on the ground: larger flat numbered faces\n  (38 m wide, still flat at 6.6 m, under the farmhouse top) and\n  thicker poles.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "0.66.0 \u2014 29 December 2026",
+     "body": "- Fine-comb (owner 29 Dec 11:18): tour states what exists and what is\n  said, attributed plainly. Removed 13 non-event stops (7 GAP stops:\n  1667/1877/1910/1916/1928/c.1951/1971; 1873 Owners of Land; July 1877\n  Adamsdown lease; 1905 research note; 1979-81 no-record; 1990 death-date\n  disagreement; 2011 Cwmbargoed disclaimer). 269 -> 256 stops. Undermining\n  riders stripped from remaining stops; later accounts record, family\n  account says. Scrutiny on dispossession, not Williams occupancy.\n- Interactive normal again: aerial terrain with landmarks like playback,\n  normal map stack (0.85 default, per-year opacity still works), white\n  sheet removed (14 km base from 0.64.0), sky normal.\n- Layer spacing slider on the Interactive surface, live.\n- Alignment: skewer through farmhouse every map; barn east of farmhouse\n  (28 m E, 4 m S) second anchor where drawn (1824, 1900, 1937, 1939,\n  red-outline), least-squares house+barn+church. Barn not separately\n  drawn on 1841/1890/1989/2022: church/Ely/junction secondary, not guessed.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "0.64.0 \u2014 29 December 2026",
+     "body": "- Interactive white-sheet fix: the sheet was sky showing past the old\n  4.6 km green-base edge once the aerial ground faded to alpha 0 in\n  top-down Interactive framing, with the tour override also able to\n  hold the near-white pre-1824 LiDAR layer at opacity 1 across the\n  mode toggle. Green base enlarged to 14 km, sky hidden and clear\n  colour green in Interactive (restored in playback), narrated-layer\n  override is playback-only, Interactive entry (including toggled\n  before the sandwich loads) resets every map to opacity 0, green\n  base opacity 1, small flags on the base; duplicate injected 80 m\n  boundary-flag group hidden. Dual-db flag-off module untouched\n  (no rendering; not the cause).",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "0.63.0 \u2014 29 December 2026",
+     "body": "- Dual central database federation (owner 29 Dec 09:42), flag OFF by\n  default: additive Kissed Frogs quarantine slice beside the catalogue\n  slice, explicit record status (catalogue = Parcel A/B/A1/C + root-title\n  links; Kissed Frogs = quarantine, never silently mixed), dedupe by ID\n  with fingerprint-mismatch halt, counts reconciliation, rollback =\n  flag off. No visible change with flag off; playback and Interactive\n  defaults (maps 0, green base 1) untouched. Shadow/on via\n  ?dual_db=shadow|on for verification only.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
      "title": "0.62.0 \u2014 29 December 2026",
      "body": "- Clicking a year now visibly opens its opacity slider beside the button\n  (fixed position, labelled year + percentage, persists while dragging;\n  plain click/keyboard activation works as well as tap). Dragging fades\n  that full map layer in/out over the green base.\n- Selecting (long-hold) or opening a year's slider frames that layer's\n  full extent looking down, so small-extent layers such as the 1900 OS\n  crop (~260 m across) fill the view as bold parcel/building/river\n  wireframe instead of a small tile at the farmhouse in whole-silhouette\n  framing. Slider-raised layers get the same bold treatment as selected.\n- Defaults unchanged: Interactive all maps opacity 0, green base 1,\n  small flags on the base, playback unchanged.",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "0.71.0 \u2014 31 Dec 2026",
+     "body": "- Uber H3 on every map layer (owner 31 Dec 19:19): generated data/h3-maps.json (tools/build_h3_maps.py, real computed indexes) assigns each of the ten layers a wireframe resolution for its extent (res 10-12), its covering hex set, and skewer pierce-point addresses (farmhouse centre, barn west, church, Ely U-bend) at res 11 and 12. Wireframe drawn in world space on each layer in its own colour, pierce hexes ringed in skewer colours; identical hex address = identical place on every map, proving scale/orientation. Map-details modal shows H3 resolution, hex count and pierce addresses.\n- New 1990 layer: Great House Farm redevelopment-site location map, GGAT assessment August 1990 Fig.1, from planning file 92/00671. No 1972 map and no 1990 housing layout are in those files (estate layout there is March 1992); no 1972 layer invented. 1990 scale-bar mismatch flagged in its label.\n- Verbatim wins (#845): 256 -> 261 stops, five held stops return (1873 owners, 1905 Cardiff note, 1979, 1990 probate, 2011 Mountjoy), July 1877 Adamsdown lease stays in Kissed Frogs quarantine; written list and slice rebuilt from playback lines in playback order, written = spoken, Today last, 25 unsourced marked.\n- Alignment pins: 1937 and 1939 flywheel corrections folded in (trace errors to ~0 m); checker fixed to parse barn anchors and least-squares solve all ten maps.\n- Flags fade in playback (distance + time), full and legible in Interactive. Parcel-book fixes: boundary flags are click targets (flag 13 o",
      "source": "changelog"
     }
    ]
@@ -2747,6 +2861,48 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-familytree/commit/739791824e6cbda89f1193f5fb6b512854c4b743"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/17f1e0af413641fbc39313875d2db906bfba7280"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/220c6b90add3900fa89e0738454fb29731e6ea00"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/58ac1e0893dbff4b1a1de519b7bd8bbf960215fd"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/2c50f01fac25b31bbdb588f31f871f701c7bb57c"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/0ad1f47bb0166c9cd000d59e2f0a587f18e068c5"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-familytree/commit/6b35eb10da08f8e6b3905888537b18c322dc8a52"
     }
    ]
   },
@@ -2939,6 +3095,12 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-kissed-frogs/commit/578bd5f9487aa4fe2e9656640e5b42b19a167d23"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "2.0.1 \u2014 30 December 2026",
+     "body": "- Kissed Frogs quarantine: add KF-166 (Llandough Farm and Thomas Rees, farmer), KF-167 (Llandough Quarry / Llandough Lime Works, 33 acres formerly part of Great House Farm) and KF-168 (Llandough Reservoir site), each with source and context and marked context only.\n- The register now loads the 26 December batch (KF-164, KF-165) and the 30 December batch (KF-166 to KF-168); the detail viewer loads all batches.",
+     "source": "changelog"
     }
    ]
   },
@@ -3330,6 +3492,83 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-blog/commit/5504f3a7deea2db8e130e7fe4fa62639c8b56ec8"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Podcast ep4 29 Dec Spanish audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/870099a9615859b9ca1c65de6333b7d28d68d333"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Podcast ep4 29 Dec Welsh audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/29c32234d0c84a0951574823b55a5eff3f5eca78"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Podcast ep4 29 Dec The Missing Two Point Seven Acres post and English audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/a8753a22e80202dd8df20e629856b2b40b07106f"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Podcast ep5 30 Dec Spanish audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/bae3987b7d0896fe121602f5afb7debce27687f7"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Podcast ep5 30 Dec Welsh audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/daf88694cea6404c0a79c455aa5c32fe2c3a54a9"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Podcast ep5 30 Dec English audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/6aa229acd94f8f2c6feb994eb6afa2b8137762ac"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Podcast ep5 30 Dec post and index",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/fec0472b4fea7e676829a3e6b29b2ec620209b02"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "Podcast ep6 31 Dec es audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/c9d890b1c46db69106bb412b5f49819d6317cdd8"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "Podcast ep6 31 Dec cy audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/4aff5595dee0c58f5c8158d7d07520c48daf7c5e"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "Podcast ep6 31 Dec en audio",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/d764207663002eef0713f6752c434ddab13bdb07"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "Podcast ep6 31 Dec post and index",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-blog/commit/cd6097528a802d573bc398278ceaceb9c86874a2"
     }
    ]
   },
@@ -3927,6 +4166,83 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-spill/commit/2937792146c980ec56fff56128331a990d45d1f1"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Remove checked candidate from pending Spill intake",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/70aad196b41e8ae0b59ee6c51946de377ddc76bf"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Remove checked candidate from pending Spill intake",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/e3f24d3b4268f7abfbe2747b2ad6d7680d258e53"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Recheck and identify existing Spill matches for the 1939 witness report",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/a7b2872014c85a5fc85088e6b0c3c5fcdd0e44e0"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Improve Spill duplicate review and receipt verification",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/8317f7cd3e09fce5f10157793f93bd8c40f3799d"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Queue provenance-qualified 1939 Lloyds witness report for catalogue check",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/426bdb377b727a0a169898f9d6b60ed3b69e5de7"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Add free GitHub Actions bridge for checked Spill submissions",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/8cea8d36fff9eb0d6d6d7b404c70d241f155fe75"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Fix exact agent batch submission fallback",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/a90ff86c68451393225709e7dc8b54bee8142121"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Make source submission easier to find on Spill (#27)",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/189681557ba52d86ee827fd89040d7131ecbd1bb"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Fix Spill catalogue duplicate checks",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/1640b0c52e42992ed79f35a2588455eafc05d2cc"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "Release Spill Worker 1.6.8 with per-item memory quotas",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/140a3c2a75885673cfb8c51e1925b5f8857cbc6b"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "Fix empty Spill intake queue and confine batch paths",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-spill/commit/4848043d12dd91a77f18f75c4b1d035a069c1867"
     }
    ]
   },
@@ -4234,6 +4550,27 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-documentary/commit/947c1400be869f37b37189dd3ca4218d5b065c8d"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-documentary/commit/ce60ef4697dfd2e7199059283ec2055aca1b09d4"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "public/data/central.json: sync from the central catalogue",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-documentary/commit/88bcb5a2da9c540e64663124c370c347435a7201"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Reinstate Card size Small/Medium/Large (owner 29 Dec), working + remembered; all other slop removals stand",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-documentary/commit/ea3dd38e1b0f7fb3521e27a7a293c170b2c5dd8e"
     },
     {
      "date": "2026-12-29",
@@ -4912,7 +5249,7 @@
    "id": "ico",
    "title": "ICO complaints",
    "path": "/ico/",
-   "group": "research",
+   "group": "estate",
    "repo": null,
    "entries": []
   },
@@ -4921,7 +5258,7 @@
    "id": "hive",
    "title": "Hive",
    "path": "/hive/",
-   "group": "interactive",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-hive",
    "entries": [
     {
@@ -5225,7 +5562,7 @@
    "id": "theories",
    "title": "Theories",
    "path": "/theories/",
-   "group": "research",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-theories",
    "entries": [
     {
@@ -5473,7 +5810,7 @@
    "id": "peekaboo",
    "title": "Peekaboo",
    "path": "/peekaboo/",
-   "group": "research",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-peekaboo",
    "entries": [
     {
@@ -5566,6 +5903,13 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-peekaboo/commit/f4b13e741d5155cf381a4b12d033aac7deb99142"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Peekaboo v0.4.0: dashboard-first landing, sync drop guard, slice manifest, WebMCP manifest, agent guide, weekly flywheel, mirror",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-peekaboo/commit/7e61ec8c5d222713b33674d0575292bc8feee879"
     }
    ]
   },
@@ -5574,13 +5918,19 @@
    "id": "bloculous",
    "title": "Bloculous",
    "path": "/bloculous/",
-   "group": "research",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-bloculous",
    "entries": [
     {
      "date": "2026-11-02",
      "title": "[0.1.0] - 2026-11-02",
      "body": "### Added\n- New webapp at /bloculous/ (branch section/bloculous) in the Online area.\n- Concept and theme from the Bloculus business case paper (DATRO Consortium, v0.0.0, 24 July 2021, datro `library` branch).\n- Sections: the domes, the name, the protocol's four challenges, one hexagon one domain (tap-a-hexagon demo, H3 resolution table 5\u20138),\n  the address builder with the paper's example, HotspotBnB and Cacher, the paper's open security issue.\n- The paper's honeycomb mark and two annexure figures; six photographs of the domes with a lightbox.\n- en/cy/es interface strings (page text English for now).",
+     "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "[0.2.0] - 2026-12-29",
+     "body": "### Added\n- Info button top-right of the hero: a dialog saying plainly what Bloculous is and does.\n- Section 9, owner account 29 Dec 2026: algocracy protocol, Dragon Scale routers/network, Dragon Eggs (Beowulf-scaling fractal geodesic dome comms rooms), Welsh Settlement Patagonia to Wales shipping intention \u2014 kept apart from the 2021 paper, status stated plainly.\n- At-a-glance tiles; canonical and social preview metadata.\n- Federated slice data/slice.json with client-side cache and fallback.\n- WebMCP agent layer: .well-known/mcp.json, agent-instructions.md, llms.txt.\n- Agent guide guide/bloculous-guide-v0.2.0.pdf (+ .md source) for Docs/Library.\n- FLYWHEEL.md maintenance loop; .nojekyll for the github.io mirror.",
      "source": "changelog"
     }
    ]
@@ -5590,7 +5940,7 @@
    "id": "garden-store",
    "title": "Garden Store",
    "path": "/garden-store/",
-   "group": "interactive",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-garden-store",
    "entries": [
     {
@@ -5656,7 +6006,7 @@
    "id": "molt",
    "title": "Molt",
    "path": "/molt/",
-   "group": "research",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-molt",
    "entries": [
     {
@@ -5708,7 +6058,7 @@
    "id": "gifts",
    "title": "Gifts",
    "path": "/gifts/",
-   "group": "research",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-gifts",
    "entries": [
     {
@@ -5731,6 +6081,27 @@
      "body": "",
      "source": "commit",
      "url": "https://github.com/unclehowell/cedwyn-gifts/commit/905cdb40490b34f1dd97bbf396c6bf78cb8890be"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Gifts 0.3.1: dual-DB federation additive, flag off, Kissed Frogs slice",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-gifts/commit/f23f21c546163ae8e1c38608d2e7b29184aa3c0c"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Gifts 0.3.0: dashboard lock, gauges and bars only, text in modals",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-gifts/commit/2e3eba413806ac3b2a561cb08752f54df6ac87ff"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Gifts 0.2.0: dashboard of land gifted and estates left on death, chronology from c.1570",
+     "body": "",
+     "source": "commit",
+     "url": "https://github.com/unclehowell/cedwyn-gifts/commit/0d1490b588e929444291f887ace0f0f3b32b9fdc"
     }
    ]
   },
@@ -5739,7 +6110,7 @@
    "id": "erp",
    "title": "ERP",
    "path": "/erp/",
-   "group": "research",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-erp",
    "entries": [
     {
@@ -5966,7 +6337,7 @@
    "id": "military",
    "title": "Military Involvement",
    "path": "/military/",
-   "group": "research",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-military",
    "entries": [
     {
@@ -5994,7 +6365,7 @@
    "id": "settings",
    "title": "Display settings",
    "path": "/settings/",
-   "group": "interactive",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-settings",
    "entries": [
     {
@@ -6011,7 +6382,7 @@
    "id": "tweak",
    "title": "Tweak",
    "path": "/tweak/",
-   "group": "interactive",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-tweak",
    "entries": [
     {
@@ -6037,6 +6408,12 @@
      "title": "2.0.0 \u2014 dashboard for all 71 webapps",
      "body": "- Rebuilt as dashboard: 71 webapps by number/name, day/week/month analytics, most/least tweaks ranking, modal changelog per webapp (collapsed entries).",
      "source": "changelog"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "2.2.0 \u2014 29 Dec 2026",
+     "body": "- Info icon top right: tap the i to read what Tweak is, how to read the cards, and the date the counts were gathered. Data refreshed from every webapp changelog. Agent manifest (.well-known/mcp.json), agent instructions and a maintenance guide (guide.html, docs/tweak-guide-v2.2.0.md) added, including the weekly flywheel. Last good data kept on the device if a refresh fails. No-JavaScript explanation added. \u2014 Muse",
+     "source": "changelog"
     }
    ]
   },
@@ -6045,7 +6422,7 @@
    "id": "preservation-reply",
    "title": "Record Preservation Reply",
    "path": "/preservation-reply/",
-   "group": "research",
+   "group": "estate",
    "repo": "unclehowell/cedwyn-preservation",
    "entries": [
     {

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.2.1 — 31 Dec 2026
+- Fix stale webapp slugs: dashboard entries for slot 19 (Research Library) and slot 30 (Virtual Tour · Wales) now carry the live registry paths (/research/parcel-chain/ and /wales-3d/) instead of /research/ and /wales/. The builder resolves the repo by registry route or previous id when a slug moves, so a refresh keeps the repo link and entries. Version strings aligned (join.json, manifest, guide). Added `agent.md` entry point and the README change SOP note; rollback stated in PR #12. No design change; grid, bars, i and gear lock untouched. — Muse
+
 ## 2.2.0 — 29 Dec 2026
 - Info icon top right: tap the i to read what Tweak is, how to read the cards, and the date the counts were gathered. Data refreshed from every webapp changelog. Agent manifest (.well-known/mcp.json), agent instructions and a maintenance guide (guide.html, docs/tweak-guide-v2.2.0.md) added, including the weekly flywheel. Last good data kept on the device if a refresh fails. No-JavaScript explanation added. — Muse
 

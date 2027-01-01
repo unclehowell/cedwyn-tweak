@@ -1,7 +1,7 @@
 {
  "name": "Tweak",
  "path": "/tweak/",
- "version": "2.0.0",
+ "version": "2.2.1",
  "area": "dashboard for all 71 webapps: logged-change analytics and per-webapp changelogs",
  "source_repo": "https://github.com/unclehowell/cedwyn-tweak",
  "tracking_issue": "https://github.com/unclehowell/cedwyn/issues/175",
