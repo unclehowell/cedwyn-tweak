@@ -1,5 +1,7 @@
 name: refresh-dashboard
 "on":
+  push:
+    branches: [tweak-v2.2.1-slug-fix]
   workflow_dispatch:
 permissions:
   contents: write
